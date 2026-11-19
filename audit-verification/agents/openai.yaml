@@ -1,0 +1,6 @@
+interface:
+  display_name: "Audit Verification"
+  short_description: "Assess verification coverage, evidence and enforcement"
+  default_prompt: "Use $audit-verification to assess what this repository's verification establishes and recommend the most valuable improvements."
+policy:
+  allow_implicit_invocation: true

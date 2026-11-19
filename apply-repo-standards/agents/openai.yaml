@@ -1,0 +1,6 @@
+interface:
+  display_name: "Apply Repository Standards"
+  short_description: "Apply selected standards throughout an existing task"
+  default_prompt: "Use $apply-repo-standards to apply this repository's selected standards to the current change and its verification."
+policy:
+  allow_implicit_invocation: true

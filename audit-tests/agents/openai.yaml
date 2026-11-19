@@ -1,0 +1,6 @@
+interface:
+  display_name: "Audit Tests"
+  short_description: "Assess whether tests provide credible proof"
+  default_prompt: "Use $audit-tests to assess whether the tests in this bounded scope provide credible evidence of intended behavior."
+policy:
+  allow_implicit_invocation: true
