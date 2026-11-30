@@ -11,6 +11,7 @@ from urllib.parse import unquote
 SKILLS = ('audit-codebase', 'audit-verification', 'audit-tests', 'apply-repo-standards')
 PERSONAL_SKILLS = (
     'pstack', 'preflight', 'poteto-mode', 'pursue-goal', 'prepare-implementation',
+    'deliver-outcome', 'resolve-issue',
     'define-change', 'design-solution', 'guide-decision', 'refine-skills',
     'skill-creator', 'create-readme', 'skill_install.py',
 )
