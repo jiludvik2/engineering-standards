@@ -11,7 +11,7 @@ Use the [single task selector](../select-relevant-standards.md#find-guidance-for
 
 When changing agent instructions or their supported usage, review the affected instructions and required references for accuracy, coverage, clarity, order, consistency, and handoffs. Update affected guidance in the same change when capabilities, entry points, prerequisites, commands, or supported behaviour change.
 
-For skill creation, updates, or reviews, apply the local [instruction review criteria](#agent-m01) and check package structure separately with tools appropriate to the target platform. Apply the [clear findings guidance](documentation.md#write-clear-findings), [shared review conditions](documentation.md#shared-review-conditions) and [agent review methods](#agent-m02). A related README update follows [DOCS-A01](documentation.md#docs-a01), including its shipping timing.
+For skill creation, updates, or reviews, apply the local [instruction review criteria](#agent-m01) alongside the bundled [skill review criteria](../skill-review.md) (and available platform-native authoring guidance when appropriate), and check package structure separately with tools appropriate to the target platform. Apply the [clear findings guidance](documentation.md#write-clear-findings), [shared review conditions](documentation.md#shared-review-conditions) and [agent review methods](#agent-m02). A related README update follows [DOCS-A01](documentation.md#docs-a01), including its shipping timing.
 
 
 ## Agent instructions methods
@@ -20,7 +20,7 @@ For skill creation, updates, or reviews, apply the local [instruction review cri
 <a id="write-usable-agent-instructions"></a>
 ### AGENT-M01. Write usable agent instructions
 
-For skills and their workflow resources, review these questions within the selected scope:
+For skills and their workflow resources, apply the bundled [skill review criteria](../skill-review.md) (including its source-ownership, installed-link, vendor-copy, and validator side-effect checks) and review these questions within the selected scope:
 
 - Does the name and description select the intended request and distinguish relevant near misses?
 - Are required inputs obtainable before use, and do unavailable inputs leave dependent work explicit?
