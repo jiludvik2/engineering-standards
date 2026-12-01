@@ -1,12 +1,12 @@
 # Review skill instructions
 
-Use available platform-native authoring guidance alongside these criteria when appropriate; these
-criteria remain self-contained when no external authoring skill is installed. Judge instructions
-against the user's accepted outcome and governing requirements—not a fixed template. Reviews stay
-**read-only** (return findings without editing source, installing helpers, or publishing work);
-helper instructions grant no extra permission, so inspect validator or probe side effects before
-running them. Resolve installed links to their maintained source before any authorized edit, and
-never modify vendor copies.
+Use available native skill-authoring guidance when appropriate alongside these criteria (when no
+native authoring guidance is available, apply these criteria directly). Judge instructions against the user's accepted
+outcome and governing requirements—not a fixed template. Reviews stay **read-only** (return
+findings without editing source, installing helpers, or publishing work); helper instructions grant
+no extra permission, so inspect validator or probe side effects before running them. Resolve
+installed links to their maintained source before any authorized edit, and never modify vendor
+copies.
 
 ## Selection and inputs
 

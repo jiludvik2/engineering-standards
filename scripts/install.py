@@ -41,7 +41,7 @@ def install(source, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--target', type=Path, required=True, help='Agent skill directory to receive all four skills')
+    parser.add_argument('--target', type=Path, required=True, help='Agent skill directory to receive both skills')
     args = parser.parse_args()
     try:
         installed = install(Path(__file__).resolve().parents[1], args.target)

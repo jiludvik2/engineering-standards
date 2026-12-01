@@ -1,4 +1,4 @@
 interface:
   display_name: "Audit Codebase"
   short_description: "Assess codebases and author local standards policy"
-  default_prompt: "Use $audit-codebase to assess this codebase for standards gaps and maintainability improvements, then explain the prioritised recommendations and evidence. Author repository-local standards policy only when expressly requested."
+  default_prompt: "Use $audit-codebase to assess this codebase for standards gaps, verification credibility, and maintainability improvements, then explain the prioritised recommendations and evidence. Author repository-local standards policy only when expressly requested."

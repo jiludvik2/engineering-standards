@@ -1,8 +1,7 @@
 # Third-party notices
 
 The caller-knowledge, module consolidation, dependency evidence and test-replacement guidance in
-`references/actions-and-methods/design.md`, `references/actions-and-methods/verification.md` and
-the consolidation section of `references/examples/complete-a-job.md` includes adapted material
+`references/standards/design.md` and `references/standards/verification.md` includes adapted material
 from Matt Pocock's codebase-design skill, formerly maintained in this repository as a separate skill.
 
 Source: https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/codebase-design

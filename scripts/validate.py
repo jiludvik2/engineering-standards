@@ -8,7 +8,7 @@ import re
 import sys
 from urllib.parse import unquote
 
-SKILLS = ('audit-codebase', 'audit-verification', 'audit-tests', 'apply-repo-standards')
+SKILLS = ('audit-codebase', 'audit-tests')
 PERSONAL_SKILLS = (
     'pstack', 'preflight', 'poteto-mode', 'pursue-goal', 'prepare-implementation',
     'deliver-outcome', 'resolve-issue',
@@ -114,7 +114,7 @@ def main():
         print(error, file=sys.stderr)
     if errors:
         return 1
-    print('PASS: four skill entrypoints, metadata, local references and standalone boundaries')
+    print('PASS: two skill entrypoints, metadata, local references and standalone boundaries')
     return 0
 
 
