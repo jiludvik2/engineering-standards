@@ -6,21 +6,21 @@ behaviour and make the code safer to change.
 
 This methodology connects the [standards library](references/select-relevant-standards.md)
 to codebase improvement, assessment, and verification. It also explains how to adopt standards
-when needed. It uses the four skills in this collection. Each skill's user guide provides installation instructions
-and example requests.
+when needed. It uses the two skills in this collection (`audit-codebase` and `audit-tests`). The
+[skill guide](README.md) provides installation instructions and example requests.
 
 ## Understand the standards
 
-The [requirement areas](references/select-relevant-standards.md#requirement-areas) cover
+The [standard areas](references/select-relevant-standards.md#standard-areas) cover
 domain operations, design boundaries, data, communication, verification, documentation, agent
-instructions, and development tooling. The library distinguishes:
+instructions, and development tooling. The library pairs:
 
-- Requirements that define what must hold within an adopted scope.
-- Contributor actions that apply when their stated conditions occur.
-- Methods and examples that explain how to achieve or assess the required outcome.
+- Requirements (`AREA-R##`) that define what must hold within an adopted scope.
+- Contributor actions (`AREA-A##`) that apply when their stated triggers occur.
+- Concrete mechanisms and assessment checks beside each area's rules.
 
-For example, [DOMAIN-R01](references/requirements/domain.md#domain-r01) concerns ownership
-of domain operations. [VERIFY-A03](references/actions-and-methods/verification.md#verify-a03)
+For example, [DOMAIN-R01](references/standards/domain.md#domain-r01) concerns ownership
+of domain operations. [VERIFY-A03](references/standards/verification.md#verify-a03)
 requires evidence that affected safeguards reject an invalid case and accept a valid control.
 A valid control is a valid case that must continue to succeed. Each provision applies under its
 stated conditions.
@@ -64,11 +64,10 @@ Choose the skill that answers your question:
 
 | Developer's question | Skill |
 |---|---|
-| What should we simplify or strengthen? | [Audit-codebase](SKILL.md) assesses standards and maintainability and prioritises improvements. |
-| What do our checks actually prove? | [Audit-verification](../audit-verification/SKILL.md) assesses coverage, evidence, execution, enforcement, and maintenance burden. |
+| What should we simplify, strengthen, or prove with our verification/CI setup? | [Audit-codebase](SKILL.md) assesses standards, verification credibility/enforcement, and maintainability, and prioritises improvements. |
 | Which tests miss failures, mislead us, or cost more than they protect? | [Audit-tests](../audit-tests/SKILL.md) examines bounded Python, React, or Next.js tests and their distinct protection. |
 
-These are alternatives or targeted contributions, not three required audits. Assessments are
+These are alternatives or targeted contributions, not two required audits. Assessments are
 read-only by default. An explicit test-fix or pruning request permits supported `audit-tests`
 cleanup within scope. Other implementation follows the authorised execution workflow.
 
@@ -106,10 +105,11 @@ requirements, use the adoption procedure below before treating those requirement
 
 ### 4. Implement and verify the selected outcome
 
-For an authorised repair, use [apply-repo-standards](../apply-repo-standards/SKILL.md) to carry relevant
-adopted guidance, source revision, scope, exceptions, and required checks into the existing
-implementation and review workflow. Reuse existing authorisation. The skill adds no separate
-approval round, general assessment, or new standards adoption.
+For an authorised repair, carry the repository's adopted guidance, source revision, scope,
+exceptions, and required checks (from `AGENTS.md` and
+[select-relevant-standards.md](references/select-relevant-standards.md)) directly
+into the active implementation and review workflow without adding a separate approval round,
+general assessment, or new standards adoption.
 
 Start the job repair with the supported completion operation and meaningful invalid and valid
 cases through the affected caller. A shared function helps only if supported writers use it and
@@ -163,7 +163,7 @@ requirement inapplicable.
 Evaluate benefits, alternatives, disruption, and ongoing cost. A proposed adoption needs confirmation
 before it is recorded. Permission to edit policy or delegate selection does not itself accept the
 proposal. An exact selection already confirmed needs no repeated approval. When requested,
-`audit-codebase` can record it using the [standards policy procedure](references/update-repo-standards.md).
+`audit-codebase` can record it using [governance.md](references/governance.md#3-authoring-or-updating-repository-standards-policy).
 
 Record the source revision, applicability, exceptions, transitions, and controls. Keep required
 controls distinct from those implemented and verified. A policy declaration does not establish

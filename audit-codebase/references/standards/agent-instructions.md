@@ -1,0 +1,20 @@
+# Agent instructions
+
+Apply within adopted or instructed scope; see [governance](../governance.md).
+
+## Requirements
+
+<a id="agent-r01"></a>
+### AGENT-R01. Usable agent instructions
+Skills and agent instructions clearly state applicability, required inputs, permitted actions, material decisions, expected outputs, and completion conditions in precise, consistent language. Prerequisites appear before dependent actions (directly or via clear references); required, conditional, and optional work are distinct; explicit conditions or precedence resolve apparent conflicts; handoffs name the recipient, passed context, and next responsibility; and another agent can follow them without unavailable conversation history. Concise linked guidance satisfies this—no fixed template or length is prescribed.
+
+## Triggered actions
+
+<a id="agent-a01"></a>
+### AGENT-A01. Update and review affected agent instructions
+When changing agent instructions or their supported usage, update and review affected instructions and required references in the same change (applying the [shared review conditions](documentation.md#docs-a01)). For skill creation, updates, or reviews, use available native skill-authoring guidance when appropriate alongside [skill-review.md](../skill-review.md) in one workflow, keeping prose concise and concrete. Related README updates follow [DOCS-A01](documentation.md#docs-a01).
+
+## Key mechanisms and assessment checks
+
+- **Authoring & review:** Name actor, trigger, action, and object; link conditional detail where its condition arises rather than forcing recursive reads; keep package mechanics and validation with native skill-authoring guidance. Keep standalone skill reviews strictly read-only (never run init/metadata-generation/install helpers).
+- **Evidence proportional to uncertainty:** Apply the [documentation evidence table](documentation.md#evidence-limits) and [VERIFY-A11..A12](verification.md#verify-a11). Use a realistic scenario walkthrough for material workflow changes; run a bounded fresh-agent exercise only when consequential uncertainty remains and execution is authorised. Invoking a skill alone does not prove its instructions worked.

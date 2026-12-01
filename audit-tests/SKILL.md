@@ -76,9 +76,8 @@ coverage gates, edit runner config, or run mutation/source-deletion probes durin
 
 ## 3. Report findings
 
-Apply [clear findings guidance](../audit-codebase/references/actions-and-methods/documentation.md#write-clear-findings).
-Return four concise parts in order (a few paragraphs suffice for focused audits; no empty sections,
-composite scores, or test inventories):
+Write concisely in clear, concrete prose. Return four concise parts in order (a few paragraphs
+suffice for focused audits; no empty sections, composite scores, or test inventories):
 
 1. **Overall assessment:** Audited scope, objective, strongest supported conclusion, and why the top
    recommendation matters most.
@@ -96,7 +95,7 @@ composite scores, or test inventories):
 
 `No material findings in the inspected scope` is valid (not a completeness claim). Hand selected
 follow-ups—with intended improvements, source evidence, behavior/constraints to retain, and limits—
-to the active workflow and existing task record (or return to the broader assessment owner when
+to the recipient's active workflow or lead (or return to the broader assessment owner when
 delegated).
 
 ## 4. Apply authorized fixes (only when explicitly requested)
