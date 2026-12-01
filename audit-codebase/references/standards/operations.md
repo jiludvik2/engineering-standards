@@ -20,6 +20,10 @@ Document the setup and operational requirements needed to run and verify the pro
 ### OPS-R04. Bounded external calls, resource limits, and graceful shutdown *(production / promotion)*
 Set explicit timeouts on outbound network, RPC, and database calls; bound concurrency, connection pools, request payloads, and query/page sizes against unbounded growth; and drain in-flight work cleanly on shutdown signals (`SIGTERM`) rather than dropping mid-flight effects.
 
+<a id="ops-r05"></a>
+### OPS-R05. Scoped temporary files, permissions, and retention bounds
+Create temporary and staging files via OS-scoped temporary-file APIs (`tempfile`, `0700`/`0600`) or private run-scoped staging directories cleaned up on completion and failure rather than predictable shared `/tmp/<name>` paths. Apply restrictive permissions (`0700` directories, `0600` files) to sensitive local state, credentials, and browser profiles. Where logs, caches, or local backups accumulate across runs, define bounded retention or pruning (or document manual cleanup for interactive local caches).
+
 ## Key mechanisms and assessment checks
 
 - **Safe diagnostics (`OPS-R01`):** Trace actual error responses, logs, and command outputs (including nested/upstream errors) for both actionable context (operation, cause, correlation) and secret leakage. For permitted probes, use harmless synthetic secrets—never real credentials. Prefer identifiers over dumping full payloads.
@@ -29,4 +33,5 @@ Set explicit timeouts on outbound network, RPC, and database calls; bound concur
   - Compare total detection + response + recovery time against the accepted deadline; ensure automatic retries preserve [DATA-R08](data.md#data-r08) and [COMM-R01](communication.md#comm-r01).
   - Read-only assessments never inject faults or trigger notifications against production; a configured destination alone does not prove delivery.
 - **Runtime bounds & shutdown (`OPS-R04`):** Check HTTP clients, DB pools, queue consumers, and list/export endpoints for missing timeouts, unbounded `SELECT`/pagination, unbounded in-memory buffering, or unguarded retry storms; verify workers handle `SIGTERM` by stopping new intake and finishing or checkpointing active work within the stop grace period.
+- **Temp files, permissions & retention (`OPS-R05`):** Check for hardcoded `/tmp/<fixed>` or `$TMPDIR/<fixed>` paths, uncleaned temp dirs on error paths, default-umask creation of local profiles/tokens, and unbounded snapshot, log, or backup growth across repeated runs.
 - **Built / installed artifact verification:** Where packaging or deployment changes execution, test the actual built or installed artifact outside the source checkout to catch missing runtime files, undeclared dependencies, or broken entry points. Checkout-only tests and build success alone do not establish the installed workflow.

@@ -35,7 +35,10 @@ delivery; this skill adds no second coordinator.
 For a new broad codebase, verification, or standards audit, default to one fresh assessment owner
 receiving the user request, repo/revision, governing instructions, exclusions, and standards
 sources; keep cross-component reconciliation with that owner. Focused assessments and refreshes
-stay in the current context. Disclose if fresh isolation is unavailable.
+stay in the current context. Disclose if fresh isolation is unavailable. If neither the user
+request nor scoped `AGENTS.md` specifies a [profile](references/profiles.md) or individual
+standards, tell the user that the audit is defaulting to `Lightweight` before dispatching or
+starting the investigation.
 
 ## 1. Establish scope and standards
 
@@ -50,10 +53,15 @@ stay in the current context. Disclose if fresh isolation is unavailable.
 3. **Separate obligations from candidates:** Read user instructions, scoped `AGENTS.md`, accepted
    requirements/ADRs, and any adopted [profile](references/profiles.md) (`Lightweight` or
    `Production`) or individual standards at their **pinned source revision** per
-   [governance.md](references/governance.md#1-applicability-and-scope-rules). If a component adopts
-   a named profile, treat only requirements **IN** that profile as obligations and do not propose
-   requirements **OUT** of it unless a promotion trigger (`SETUP-A02`) applies. If an adopted source
-   is missing or rules conflict, cite both and leave only dependent conclusions unassessed.
+   [governance.md](references/governance.md#1-applicability-and-scope-rules). If neither the user
+   request nor scoped `AGENTS.md` specifies a profile or individual standards, default the
+   assessment lens to `Lightweight` and explicitly notify the user before proceeding with the
+   investigation (noting they can switch to `Production` if needed; defaulting an assessment never
+   adopts standards into `AGENTS.md`). Under a named profile (adopted or default), evaluate
+   requirements **IN** that profile (treating adopted or user-instructed items as obligations and
+   unadopted default items as `Proposal` rather than `Violation`) and do not propose requirements
+   **OUT** of it unless a promotion trigger (`SETUP-A02`) applies. If an adopted source is missing
+   or rules conflict, cite both and leave only dependent conclusions unassessed.
 4. **Navigate & screen before deep dives:** Use
    [select-relevant-standards.md](references/select-relevant-standards.md) to load only matching
    files under `references/standards/`. Exclude a requirement only from source conditions or
