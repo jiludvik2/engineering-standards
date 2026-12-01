@@ -48,8 +48,11 @@ stay in the current context. Disclose if fresh isolation is unavailable.
    Never execute archived implementations (including via callers/wrappers), and never impose
    new-repo defaults on an existing repository.
 3. **Separate obligations from candidates:** Read user instructions, scoped `AGENTS.md`, accepted
-   requirements/ADRs, and configured standards at their **pinned source revision** per
-   [governance.md](references/governance.md#1-applicability-and-scope-rules). If an adopted source
+   requirements/ADRs, and any adopted [profile](references/profiles.md) (`Lightweight` or
+   `Production`) or individual standards at their **pinned source revision** per
+   [governance.md](references/governance.md#1-applicability-and-scope-rules). If a component adopts
+   a named profile, treat only requirements **IN** that profile as obligations and do not propose
+   requirements **OUT** of it unless a promotion trigger (`SETUP-A02`) applies. If an adopted source
    is missing or rules conflict, cite both and leave only dependent conclusions unassessed.
 4. **Navigate & screen before deep dives:** Use
    [select-relevant-standards.md](references/select-relevant-standards.md) to load only matching

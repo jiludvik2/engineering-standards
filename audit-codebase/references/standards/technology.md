@@ -1,12 +1,13 @@
 # Technology defaults (Python, JavaScript, React)
 
-Opt-in stack defaults for new repositories (and spike promotion); apply only when explicitly adopted or instructed per [governance](../governance.md).
+Opt-in stack defaults for adopted [profiles](../profiles.md) (`Lightweight` and `Production`); apply only when explicitly adopted or instructed per [governance](../governance.md).
 
-## Default starter stack *(non-normative, new-repo opt-in)*
-- **Python:** Python + `uv` (`uv run`, `uv add`, `uv sync`, `uvx`); FastAPI + Uvicorn + Pydantic + HTTPX for web APIs (also apply [DOMAIN-R01, R05, R08](domain.md#domain-r01)).
+<a id="default-starter-stack"></a>
+## Default starter stack *(mandatory in `Lightweight` and `Production` profiles)*
+- **Python:** Python + `uv` (`uv run`, `uv add`, `uv sync`, `uvx`); FastAPI + Uvicorn + Pydantic + HTTPX for web APIs (also apply [DOMAIN-R01, R05, R08](domain.md#domain-r01) under `Production`).
 - **JavaScript / TypeScript / React:** Node.js + npm; TypeScript + React with Vite for client-rendered frontends alongside a separate API (use Next.js when routing/SSR warrants it).
 
-## Python checking *(new-repo production / promotion; also apply [VERIFY-R02, R03, R07](verification.md#verify-r02))*
+## Python checking *(`PY-R01` in `Lightweight` and `Production`; `PY-R02..06` in `Production` with [VERIFY-R02, R03, R07](verification.md#verify-r02))*
 - <a id="py-r01"></a>**PY-R01. Execution & dependencies:** Use `uv` with locked execution (`SETUP-R05`).
 - <a id="py-r02"></a>**PY-R02. Linting & formatting:** Use Ruff to lint and format Python code (keep check and fix commands separate per [VERIFY-R06](verification.md#verify-r06)).
 - <a id="py-r03"></a>**PY-R03. Behaviour testing:** Run `pytest` over documented Python paths.
@@ -18,7 +19,7 @@ Opt-in stack defaults for new repositories (and spike promotion); apply only whe
 - <a id="py-r05"></a>**PY-R05. Static type checking:** Run `mypy` in strict mode over documented Python paths.
 - <a id="py-r06"></a>**PY-R06. Pydantic typing:** When Python code uses Pydantic, enable `pydantic.mypy` (do not add Pydantic solely for the plugin).
 
-## React / TypeScript checking *(new-repo production / promotion; also apply [VERIFY-R02, R03, R07](verification.md#verify-r02))*
+## React / TypeScript checking *(`Production` profile; also apply [VERIFY-R02, R03, R07](verification.md#verify-r02))*
 - <a id="react-r02"></a>**REACT-R02. Separate strict type check:** Run `tsc --noEmit --project tsconfig.json` over documented TypeScript/React paths with `"strict": true` (check for weakening per-file overrides).
 - <a id="react-r03"></a>**REACT-R03. Type-aware linting:** Run ESLint with `typescript-eslint` type information over documented paths, enforcing:
   ```js
