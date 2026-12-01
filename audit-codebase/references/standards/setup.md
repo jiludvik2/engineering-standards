@@ -1,6 +1,6 @@
 # Repository setup and dependency safeguards
 
-Opt-in repository defaults organized into named [adoption profiles](../profiles.md) (`Lightweight` and `Production`); apply only when explicitly adopted or instructed per [governance](../governance.md). Uncommitted State 0 spikes live outside standards (for example, in gitignored `.scratch/`).
+Opt-in repository defaults organized into named [adoption profiles](../profiles.md) (`Lightweight` and `Production`); apply only when explicitly adopted or instructed per [governance](../governance.md). Uncommitted spikes live outside standards (for example, in gitignored `.scratch/`).
 
 ## Requirements
 

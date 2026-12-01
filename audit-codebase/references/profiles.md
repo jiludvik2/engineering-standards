@@ -2,7 +2,7 @@
 
 Named bundles of requirements from this standards library. Every requirement in a profile is strictly **IN** or **OUT**—profiles contain no optional requirements. New profiles may be added here alongside `Lightweight` and `Production` without changing requirement IDs.
 
-- **Uncommitted spikes:** State 0 experiments and throwaway prototypes live outside standards (for example, in gitignored `.scratch/`) with no profile applied.
+- **Uncommitted spikes:** Uncommitted experiments and throwaway prototypes live outside standards (for example, in gitignored `.scratch/`) with no profile applied.
 - **How audits apply a profile:** When a repository's `AGENTS.md` (or explicit task instruction) adopts a named profile, requirements **IN** that profile (and applicable to its stack and features per [governance.md](governance.md#1-applicability-and-scope-rules)) are obligations; requirements **OUT** of that profile are not proposed as improvements unless a stated promotion trigger ([SETUP-A02](standards/setup.md#setup-a02)) applies.
 - **Per-ID selection:** Repositories may adopt a named profile as a whole or adopt individual requirement IDs per [governance.md](governance.md#3-authoring-or-updating-repository-standards-policy).
 
