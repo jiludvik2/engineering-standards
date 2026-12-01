@@ -5,8 +5,8 @@ execution, repeatability, CI and merge enforcement), and structural maintainabil
 read-only review. When expressly requested, it can also record confirmed repository-local standards
 policy in `AGENTS.md` without copying shared prose.
 
-See [methodology.md](methodology.md) for the wider engineering-standards approach and
-[SKILL.md](SKILL.md) for full execution rules.
+See [references/select-relevant-standards.md](references/select-relevant-standards.md) for fast
+standards routing and [SKILL.md](SKILL.md) for full execution rules.
 
 ## Install or use from the checkout
 
@@ -24,7 +24,6 @@ reading this skill never adopts bundled standards.
 | Path | Purpose |
 | --- | --- |
 | [SKILL.md](SKILL.md) | Assessment workflow (standards, verification credibility, maintainability) and 4-part report shape. |
-| [methodology.md](methodology.md) | Engineering standards methodology and trust-pyramid overview. |
 | [references/select-relevant-standards.md](references/select-relevant-standards.md) | Fast task router for both audits and ordinary implementation. |
 | [references/governance.md](references/governance.md) | Applicability, pinned revisions, artifact roles/exclusions, and policy-authoring confirmation gate. |
 | `references/standards/*.md` | 10 concise topic files (`design`, `domain`, `data`, `communication`, `verification`, `operations`, `documentation`, `agent-instructions`, `setup`, `technology`) pairing `AREA-R##` requirements, `AREA-A##` triggered actions, and concrete checks. |

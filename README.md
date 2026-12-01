@@ -1,8 +1,7 @@
 # Improve a codebase with engineering standards
 
 Coding agents copy the patterns they find. Repeated fixes and manual review become costly when a
-codebase makes the same mistakes easy to repeat. The
-[engineering standards methodology](audit-codebase/methodology.md) turns recurring mistakes into
+codebase makes the same mistakes easy to repeat. This library turns recurring mistakes into
 enforceable architecture, types, and credible verification—reserving prose and human review for
 judgment.
 
