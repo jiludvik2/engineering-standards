@@ -6,7 +6,7 @@ Apply within adopted or instructed scope; see [governance](../governance.md).
 
 <a id="agent-r01"></a>
 ### AGENT-R01. Usable agent instructions
-Skills and agent instructions clearly state applicability, required inputs, permitted actions, material decisions, expected outputs, and completion conditions in precise, consistent language. Prerequisites appear before dependent actions (directly or via clear references); required, conditional, and optional work are distinct; explicit conditions or precedence resolve apparent conflicts; handoffs name the recipient, passed context, and next responsibility; and another agent can follow them without unavailable conversation history. Concise linked guidance satisfies this—no fixed template or length is prescribed.
+Skills and agent instructions clearly state applicability, required inputs, permitted actions, material decisions, expected outputs, and completion conditions in precise, consistent language. Prerequisites appear before dependent actions (directly or via clear references); required, conditional, and optional work are distinct; explicit conditions or precedence resolve apparent conflicts; handoffs name the recipient, passed context, and next responsibility; and another agent can follow them without unavailable conversation history. Keep repository instruction files (`AGENTS.md`, `CLAUDE.md`) concise via linked detail and portable without hardcoded user-home paths; no fixed template or length is prescribed.
 
 ## Triggered actions
 

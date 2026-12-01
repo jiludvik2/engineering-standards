@@ -73,7 +73,12 @@ that limit and run in the current context.
 Select deeper investigations by consequence, exposure, uncertainty, shared impact, and planned
 work—including material obligations with no apparent tests or safeguards. Distinguish
 **repository-wide**, **component-specific**, and **shared/cross-component** controls (a correct
-helper does not prove callers use it correctly).
+helper does not prove callers use it correctly). When `deslop-please` is installed and the subject
+includes Rust, TypeScript/JavaScript, Go, or Python code, run `deslop-please --json` (or
+`deslop-please --allow <path> --json` when a baseline allowlist is committed; never
+`--update-allow` during read-only audits) as a fast read-only mechanical baseline for structural
+lints (`module-cycle`, `tangle`, `field-leak`, `shallow-module`, `wide-directory`, `long-file`),
+treating it as mechanical evidence only and falling back to manual inspection when unavailable.
 
 Follow selected consumer workflows through callers, implementation, config, state changes, CI, and
 retained results across three lenses (not three separate reviews):
@@ -93,8 +98,10 @@ retained results across three lenses (not three separate reviews):
 | **Maintenance** | Which brittle, redundant, or slow checks impede feedback, and what distinct protection must survive consolidation? |
 
 - **Maintainability:** Spot scattered domain rules, callers reconstructing ordering/recovery,
-  useless indirection, mocks hiding composition bugs, and brittle tests—tied to concrete caller or
-  maintenance burden (fewer files/tests alone is not an improvement).
+  useless shallow indirection, field leaks, module cycles/tangles, oversized files or wide sibling
+  sprawl, mocks hiding composition bugs, and brittle tests—tied to concrete caller or maintenance
+  burden (consolidate shallow wrappers without creating god-files; fewer files/tests alone is not
+  an improvement).
 
 **Focused companion methods (optional, proportional):** Trace unfamiliar execution flows and
 downstream caller impact directly from entrypoints and state changes, exercise real behaviour

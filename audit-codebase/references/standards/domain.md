@@ -48,5 +48,5 @@ Production code validates external inputs and configuration (broader than condit
 - **State & input pitfalls to check:**
   - Separate receipt validation (shape, range, units) from write-time eligibility against current persistent state ([DATA-R04](data.md#data-r04))—a well-formed ID can still name another account's record.
   - Check every external entry point (HTTP, CLI, batch imports, config, provider responses); a validated HTTP model proves nothing about an import command.
-  - Connect any alleged `DOMAIN-R06` violation to a permitted/supported mutation path—mutable fields alone are not a violation if supported operations preserve the invariant.
+  - Connect any alleged `DOMAIN-R06` violation to a permitted/supported mutation path—mutable fields alone are not a `DOMAIN-R06` violation if supported operations preserve the invariant, though direct cross-boundary internal field access flagged by `deslop-please` (`field-leak`, when installed) still warrants encapsulation behind owning operations (`DESIGN-R02`, `DOMAIN-R04`).
   - Never invent undocumented ranges or transition rules; report unclear completion promises or contracts explicitly.

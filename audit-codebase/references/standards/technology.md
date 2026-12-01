@@ -50,6 +50,7 @@ Opt-in stack defaults for new repositories (and spike promotion). Apply **only**
 - <a id="react-r08"></a>**REACT-R08. Dev server & build:** Default to Vite for client-rendered React apps with a separate FastAPI API when that setup fits (alternatives like Next.js apply when routing/SSR needs warrant them).
 
 ## Assessment checks
+- When `deslop-please` is installed, run `deslop-please --lang python --json` or `deslop-please --lang typescript --json` (adding `--allow <path>` when the repository commits a baseline allowlist) for structural checks (`module-cycle`, `tangle`, `field-leak`, `shallow-module`, `wide-directory`, `long-file`) alongside Ruff/`mypy`/`tsc`/ESLint.
 - Trace documented commands to effective paths, discovery, strictness, and loaded plugins (`pydantic.mypy`, `typescript-eslint` `projectService`)—a declared package or rule does not prove coverage or execution.
 - A production build or passing Vitest count does not establish user behaviour or browser journeys ([SETUP-R09](setup.md#setup-r09)).
 - Importing FastAPI/Pydantic/HTTPX does not establish validation, response meaning, or domain ownership; inspect real routes and error paths.
