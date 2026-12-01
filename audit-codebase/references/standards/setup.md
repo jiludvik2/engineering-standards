@@ -30,6 +30,10 @@ Enforce lockfiles through documented install/run configuration that rejects mani
 #### SETUP-R08. Focused check supporting the new repository's claim
 Include a focused check demonstrating the claimed result and state scope limits.
 
+<a id="setup-r13"></a>
+#### SETUP-R13. Repository code, ephemeral, and durable data boundaries
+Keep tracked source code and static assets, gitignored ephemeral work (`.scratch/`, `.audit/`, tool caches), and durable runtime data cleanly separated. Store durable runtime data either in anchored gitignored directories (e.g., `/data/`, `/artifacts/`) or outside the checkout under platform-standard user/app-data roots (`$XDG_CONFIG_HOME`, `$XDG_DATA_HOME`, `$XDG_STATE_HOME`, `$XDG_CACHE_HOME`, or OS equivalents resolved with environment overrides so tests isolate cleanly and checkouts remain disposable). Do not commit runtime data, caches, or scratch files to Git, and keep no tracked files matching `.gitignore`.
+
 ### Production profile safeguards
 
 Also apply [VERIFY-R07](verification.md#verify-r07) for consistent pinned local and CI checks.
@@ -70,3 +74,4 @@ Reuse existing infrastructure before adding Docker, ORMs, queues, UI libraries, 
 - **Lockfiles (`SETUP-R01`, `R02`, `R05`):** Verify lockfiles are Git-tracked (not just on disk) and compare declared deps/plugins with documented commands. Presence of a lockfile alone does not prove lock enforcement or a working install.
 - **Secret scanning (`SETUP-R04`):** Demonstrate new/changed scanners with harmless *synthetic* credentials + a valid non-secret control ([VERIFY-A03](verification.md#verify-a03))—never use real credentials. Source scanning does not check runtime logs ([OPS-R01](operations.md#ops-r01)).
 - **Browser & retrieval checks (`SETUP-R03`, `R09`):** Verify actual call sites and command paths, not just manifest entries. A declared Playwright package, empty suite, or mocked component test does not prove an exercised browser journey.
+- **File boundaries (`SETUP-R13`):** Run `git ls-files -ci --exclude-standard` to catch tracked files matching `.gitignore`; check that `.scratch/`, `.audit/`, tool caches, and runtime data directories are ignored without accidentally hiding tracked source or project directories (anchor repo-root data dirs such as `/data/` when packaged static assets live under `src/`). Verify runtime code never writes mutable user data back into source or installed package directories.

@@ -49,6 +49,16 @@ Where retries can duplicate effects or an external outcome can remain uncertain,
 #### DATA-R12. Structured-data persistence and querying
 Database choice is per repository (SQLite and DuckDB are established options, not universal requirements). Document and test the selected engine, connection setup, and writer policy.
 
+### Durable file integrity and path safety
+
+<a id="data-r13"></a>
+#### DATA-R13. Atomic durable file writes and portable roots
+Keep raw or original source inputs immutable; write derived outputs or new revisions instead of mutating completed inputs or prior revisions in place. Publish durable file updates (manifests, snapshots, exports, downloaded originals) atomically via a temporary file in the same destination directory + flush/`fsync` + atomic replace (`os.replace`), cleaning up the temporary file on error and never unlinking an existing target before its replacement is staged. Store persisted cross-file references relative to a declared data or library root rather than hardcoded absolute host paths.
+
+<a id="data-r14"></a>
+#### DATA-R14. Contained filesystem paths and symlink safety
+Canonicalize and validate externally derived paths, filenames, and identifiers before filesystem reads, writes, or recursive deletes, verifying containment inside the intended root and rejecting path traversal (`..`), unexpected absolute paths, unexpected symlinks, and empty or root delete targets.
+
 ## Triggered actions
 
 <a id="data-a01"></a>
@@ -63,6 +73,8 @@ For persistence guarantees, exercise the relevant constraint, failure, or concur
 | Atomic multi-update unit | Explicit transaction (or engine atomic unit) | Trigger failure between updates and inspect durable state. |
 | Competing-writer safety | Conditional write (check matched row count), locking, or isolation | Exercise two competing claims after the same read; serial tests do not prove concurrency safety. |
 | Duplicate-safe retries | Stable operation identity + durable outcome record | Retry after success, after interruption, and with conflicting content. |
+| Atomic durable file writes (`DATA-R13`) | Same-directory temp file + `fsync` + `os.replace` + root-relative refs | Interrupt or fail mid-write; verify prior target stays intact, no temp leak, and persisted refs relocate cleanly across root moves. |
+| Path & symlink containment (`DATA-R14`) | Canonical root containment check + basename/ID validation + symlink refusal | Pass traversal (`../`), absolute path, and symlink targets alongside a valid control ([VERIFY-A03](verification.md#verify-a03)). |
 
 - **Watch these pitfalls:**
   - A DB rollback cannot undo an external message or payment; combine with [COMM-R01](communication.md#comm-r01) for uncertain external outcomes.

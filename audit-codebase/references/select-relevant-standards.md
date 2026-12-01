@@ -8,13 +8,13 @@ Fast task router for the `audit-codebase` standards library. For ordinary implem
 |---|---|---|
 | **DESIGN** | Enforceable boundaries, architectural linting, consolidation | [standards/design.md](standards/design.md) |
 | **DOMAIN** | Operation ownership, valid states, input validation, authn/authz & tenant isolation | [standards/domain.md](standards/domain.md) |
-| **DATA** | Atomicity, DB invariants, concurrency, migrations, recovery, retries | [standards/data.md](standards/data.md) |
+| **DATA** | Atomicity, DB invariants, concurrency, migrations, recovery, retries, durable file writes & path safety | [standards/data.md](standards/data.md) |
 | **COMM** | Uncertain external outcomes, sync/async contracts, version evolution | [standards/communication.md](standards/communication.md) |
 | **VERIFY** | Check credibility, verification cadence, CI & merge gates, consumer checks | [standards/verification.md](standards/verification.md) |
-| **OPS** | Safe diagnostics, unattended failure detection, timeouts/limits/shutdown, artifacts | [standards/operations.md](standards/operations.md) |
+| **OPS** | Safe diagnostics, unattended failure detection, timeouts/limits/shutdown, temp files & retention, artifacts | [standards/operations.md](standards/operations.md) |
 | **DOCS** | Supported patterns, usable READMEs, shipping doc check | [standards/documentation.md](standards/documentation.md) |
 | **AGENT** | Usable skills and agent instructions | [standards/agent-instructions.md](standards/agent-instructions.md) |
-| **SETUP** | *(Opt-in profile defaults)* Lockfiles, secrets, CVE audit, Playwright, `deslop-please` | [standards/setup.md](standards/setup.md) |
+| **SETUP** | *(Opt-in profile defaults)* Lockfiles, file/data boundaries, secrets, CVE audit, Playwright, `deslop-please` | [standards/setup.md](standards/setup.md) |
 | **PY / REACT** | *(Opt-in stack defaults)* Starter stack + Ruff, mypy, TypeScript, ESLint, pytest, Vitest | [standards/technology.md](standards/technology.md) |
 
 ## Task lookup
@@ -27,6 +27,7 @@ Read only the matching area file(s) and sections within adopted or instructed sc
 | Business operation, callers, domain values, input validation, or authz/tenant isolation | [domain.md](standards/domain.md), [verification.md](standards/verification.md#verify-a03) |
 | Module boundaries, dependency rules, or structural consolidation | [design.md](standards/design.md), [domain.md](standards/domain.md#domain-r01), [verification.md](standards/verification.md#replace-tests-after-consolidation) |
 | Stored state, concurrency, retries, migrations, or recovery | [data.md](standards/data.md), [communication.md](standards/communication.md#comm-r01) |
+| File management (code/data layout, temp files, atomic writes, path safety) | [setup.md](standards/setup.md#setup-r13), [operations.md](standards/operations.md#ops-r05), [data.md](standards/data.md#data-r13) |
 | Component APIs, async workers, queues, or version compatibility | [communication.md](standards/communication.md), [data.md](standards/data.md#data-r08) |
 | Checks, verification cadence, suppressions, CI gates, or consumer verification | [verification.md](standards/verification.md) |
 | Failure diagnostics, timeouts/limits/shutdown, unattended jobs, or installed artifacts | [operations.md](standards/operations.md) |
