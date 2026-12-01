@@ -1,6 +1,6 @@
 # Repository setup and dependency safeguards
 
-New-repository and stack defaults apply **only** when explicitly adopted or instructed, retaining their language, purpose, spike, and production conditions; see [governance](../governance.md).
+Opt-in new-repository defaults; apply only when explicitly adopted or instructed per [governance](../governance.md).
 
 ## Requirements
 
@@ -24,7 +24,7 @@ Keep secrets and hardcoded local user-home paths out of source control. Where ex
 
 <a id="setup-r08"></a>
 #### SETUP-R08. Focused check supporting the new repository's claim
-Include a focused check demonstrating the claimed result (see [SETUP-A03](#setup-a03) and [VERIFY-A11](verification.md#verify-a11)).
+Include a focused check demonstrating the claimed result and state experiment limits.
 
 ### Production safeguards *(new-repo production / spike promotion)*
 
@@ -36,39 +36,24 @@ Production code enforces lockfiles through documented install/run configuration 
 
 <a id="setup-r09"></a>
 #### SETUP-R09. Critical browser-journey verification
-Production applications with a browser interface maintain a small Playwright suite exercising critical user journeys (see [SETUP-A04](#setup-a04)).
+Production applications with a browser interface maintain a small Playwright suite exercising critical user journeys.
 
 <a id="setup-r10"></a>
 #### SETUP-R10. Architectural linting (`deslop-please`)
-Production repositories with Rust, TypeScript/JavaScript, Go, or Python code run pinned `deslop-please` locally and in blocking CI ([VERIFY-R07, R08](verification.md#verify-r07)) covering `module-cycle`, `tangle`, `field-leak`, `shallow-module`, `wide-directory`, and `long-file`. New production code passes with no baseline allowlist; when promoting a spike (or adopting on existing code), a reviewed `--allow <path>` baseline is permitted only for pre-existing debt ([VERIFY-R03](verification.md#verify-r03), [VERIFY-A07](verification.md#verify-a07)), keeping `--update-allow` separate from check commands ([VERIFY-R06](verification.md#verify-r06)). For multi-configuration Rust builds, run once per required target or feature configuration.
+Production repositories with Rust, TypeScript/JavaScript, Go, or Python code run pinned `deslop-please` in Pre-PR/CI ([VERIFY-R07, R08](verification.md#verify-r07)). Enforce coupling diagnostics (`module-cycle`, `tangle`, `field-leak`) strictly; treat size/shape heuristics (`long-file`, `wide-directory`, `shallow-module`) as cohesion signals to resolve from first principles or explicitly baseline via a reviewed `--allow <path>` entry when a cohesive module legitimately exceeds the heuristic ([VERIFY-R03](verification.md#verify-r03), [VERIFY-A07](verification.md#verify-a07), keeping `--update-allow` out of check commands per [VERIFY-R06](verification.md#verify-r06)). For multi-configuration Rust builds, run once per required target or feature configuration.
 
-### Browser and website tools *(new-repo opt-in, not agent's own research tools)*
+<a id="setup-r12"></a>
+#### SETUP-R12. Dependency vulnerability auditing
+Production repositories run an established pinned dependency vulnerability scanner in CI (e.g., `pip-audit`, `npm audit --audit-level=high`, `cargo audit`, `govulncheck`) alongside lockfile enforcement (`SETUP-R05`), using narrow reviewed exceptions only for unfixable advisories ([VERIFY-R03](verification.md#verify-r03)).
 
-<a id="setup-r06"></a>
-#### SETUP-R06. Browser interaction automation and end-to-end verification
-Use Playwright for browser interaction and end-to-end verification.
-
-<a id="setup-r07"></a>
-#### SETUP-R07. Website content acquisition with anti-bot resilience
-Use Scrapling for website content collection and extraction (separate from browser verification; follow [SETUP-A05](#setup-a05)).
+### Default browser & retrieval tools *(non-normative, new-repo opt-in)*
+Default to **Playwright** for browser interaction and end-to-end verification (`SETUP-R09`), and **Scrapling** for website content collection with anti-bot resilience (`SETUP-A05`)—distinct from an agent's own research tools.
 
 ## Triggered actions
 
-<a id="setup-a01"></a>
-### SETUP-A01. Establish the selected repository baseline
-During new-repository setup, record accepted requirements, source revision, scope, exceptions, and transitions in `AGENTS.md` (or referenced policy) and apply them within their conditions.
-
 <a id="setup-a02"></a>
 ### SETUP-A02. Meet adopted production requirements before promotion
-Before promoting a new spike repository to production, meet adopted production requirements under the agreed transition—report unmet obligations rather than waiving them.
-
-<a id="setup-a03"></a>
-### SETUP-A03. Verify a bounded spike claim
-Select focused checks supporting the spike's claim and state experiment limits.
-
-<a id="setup-a04"></a>
-### SETUP-A04. Verify production failure cases and interfaces
-For new-repo production code or spike promotion, verify important failure cases and relevant API, persistence ([DATA-A01](data.md#data-a01)), and browser (`SETUP-R09`) behaviour, reporting limits via [VERIFY-A11](verification.md#verify-a11).
+Before promoting a new spike repository to production, meet adopted production requirements—including failure cases, API/persistence ([DATA-A01](data.md#data-a01)), and browser (`SETUP-R09`) verification—and report unmet obligations rather than waiving them.
 
 <a id="setup-a05"></a>
 ### SETUP-A05. Choose proportionate and permitted retrieval
@@ -76,11 +61,11 @@ Choose the least complex permitted retrieval method meeting adopted tool require
 
 <a id="setup-a06"></a>
 ### SETUP-A06. Add infrastructure and specialist tools only for demonstrated need
-Reuse existing infrastructure before adding Docker, ORMs, queues, UI libraries, contract generators, bespoke custom import-check scripts, or property-based testing. Where structural or architectural linting is needed on Rust, TypeScript/JavaScript, Go, or Python codebases, prefer `deslop-please` over custom one-off module/import checkers.
+Reuse existing infrastructure before adding Docker, ORMs, queues, UI libraries, contract generators, bespoke custom import-check scripts, or property-based testing. Where structural linting is needed on Rust, TypeScript/JavaScript, Go, or Python codebases, prefer `deslop-please` over custom one-off module/import checkers.
 
 ## Key mechanisms and assessment checks
 
-- **Architectural linting (`SETUP-R10`):** When `deslop-please` is installed, run `deslop-please --json` (or `--allow <path> --json` when committed) for structural lints. When `SETUP-R10` is adopted, verify pinned `deslop-please` runs in documented local verification and blocking CI (not merely mentioned in prose), confirm new production repos carry no unnecessary allowlist baseline, and review any `--update-allow` additions under [VERIFY-A07](verification.md#verify-a07).
+- **Standard checkers (`SETUP-R10`, `R12`):** See [automated checkers](../select-relevant-standards.md#automated-checkers) for `deslop-please` commands. Verify pinned execution in CI (not merely prose mentions); confirm `deslop-please` `--allow` additions are reviewed under [VERIFY-A07](verification.md#verify-a07) (note `deslop-please 0.2.0` has no per-lint severity flag, so CI either filters `--json` by lint or runs with `--allow <path>`).
 - **Lockfiles (`SETUP-R01`, `R02`, `R05`):** Verify lockfiles are Git-tracked (not just on disk) and compare declared deps/plugins with documented commands. Presence of a lockfile alone does not prove lock enforcement or a working install.
 - **Secret scanning (`SETUP-R04`):** Demonstrate new/changed scanners with harmless *synthetic* credentials + a valid non-secret control ([VERIFY-A03](verification.md#verify-a03))—never use real credentials. Source scanning does not check runtime logs ([OPS-R01](operations.md#ops-r01)).
-- **Selected tools & browser checks (`SETUP-R03`, `R06`, `R07`, `R09`):** Verify actual call sites and command paths, not just manifest entries. A declared Playwright package, empty suite, or mocked component test does not prove an exercised browser journey.
+- **Browser & retrieval checks (`SETUP-R03`, `R09`):** Verify actual call sites and command paths, not just manifest entries. A declared Playwright package, empty suite, or mocked component test does not prove an exercised browser journey.

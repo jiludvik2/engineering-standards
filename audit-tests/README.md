@@ -6,8 +6,8 @@ Python, React, and Next.js through the repository's existing tools.
 The audit asks which plausible failure each test detects by tracing its input through production
 code to the assertion. That distinguishes useful overlap from tests that add maintenance work
 without distinct protection. Test count and coverage percentage are not substitutes for this
-judgment. See the [engineering standards methodology](../audit-codebase/methodology.md) for the
-wider approach.
+judgment. See [audit-codebase](../audit-codebase/README.md) for broader codebase and standards
+assessments.
 
 ## Install or use from the checkout
 

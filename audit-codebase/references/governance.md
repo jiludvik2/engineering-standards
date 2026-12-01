@@ -5,7 +5,7 @@ Authoritative applicability, artifact-role, and policy-authoring rules for the `
 ## 1. Applicability and scope rules
 
 - **Opt-in only:** Installing, reading, or assessing this library **never** adopts it. A repository's `AGENTS.md` (or explicit task instruction) defines which requirements, source revision, component scope, exceptions, and transitions apply.
-- **Preserve existing repos:** Keep established frameworks, checkers, package managers, languages, and required checks unless the user explicitly requests adoption or migration. New-repo defaults (`SETUP`, `PY`, `JS`, `REACT`) apply only when explicitly adopted or instructed.
+- **Preserve existing repos:** Keep established frameworks, checkers, package managers, languages, and required checks unless the user explicitly requests adoption or migration. New-repo defaults (`SETUP`, `PY`, `REACT`) apply only when explicitly adopted or instructed.
 - **Pinned source revisions:** Follow the recorded source revision rather than substituting installed latest. If a pinned revision is unavailable, leave dependent conclusions unverified and continue independent work. Incomplete metadata does not cancel an explicit instruction to follow a standard.
 - **Multi-component repos:** Map each requirement to the components and cross-component contracts it governs; shared Git storage alone does not require one toolchain or single command.
 - **Reference types:**

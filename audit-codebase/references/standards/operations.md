@@ -1,4 +1,4 @@
-# Runtime operation and observability
+# Runtime operation, stability, and observability
 
 Apply within adopted or instructed scope; see [governance](../governance.md).
 
@@ -14,7 +14,11 @@ Where unattended production work has consequential effects when missed, stalled,
 
 <a id="ops-r03"></a>
 ### OPS-R03. Documented requirements to run and verify production *(new-repo production / promotion)*
-Document the setup and operational requirements needed to run and verify the production application (maintain via [DOCS-A01](documentation.md#docs-a01) and [VERIFY-R14..R15](verification.md#verify-r14)).
+Document the setup and operational requirements needed to run and verify the production application (maintain via [DOCS-A01](documentation.md#docs-a01) and [VERIFY-R14](verification.md#verify-r14)).
+
+<a id="ops-r04"></a>
+### OPS-R04. Bounded external calls, resource limits, and graceful shutdown *(production / promotion)*
+Set explicit timeouts on outbound network, RPC, and database calls; bound concurrency, connection pools, request payloads, and query/page sizes against unbounded growth; and drain in-flight work cleanly on shutdown signals (`SIGTERM`) rather than dropping mid-flight effects.
 
 ## Key mechanisms and assessment checks
 
@@ -22,6 +26,7 @@ Document the setup and operational requirements needed to run and verify the pro
 - **Unattended failure detection (`OPS-R02`):**
   - Check whether a healthy process can conceal a missed run, stale output, or stalled worker—measure the promised outcome/freshness, not just process liveness.
   - Check common-mode failure: a freshness checker running inside the same failed scheduler cannot detect that scheduler's absence.
-  - Compare total detection + response + recovery time against the accepted deadline; ensure automatic retries preserve [DATA-R08..R11](data.md#data-r08) and [COMM-R01](communication.md#comm-r01).
+  - Compare total detection + response + recovery time against the accepted deadline; ensure automatic retries preserve [DATA-R08](data.md#data-r08) and [COMM-R01](communication.md#comm-r01).
   - Read-only assessments never inject faults or trigger notifications against production; a configured destination alone does not prove delivery.
+- **Runtime bounds & shutdown (`OPS-R04`):** Check HTTP clients, DB pools, queue consumers, and list/export endpoints for missing timeouts, unbounded `SELECT`/pagination, unbounded in-memory buffering, or unguarded retry storms; verify workers handle `SIGTERM` by stopping new intake and finishing or checkpointing active work within the stop grace period.
 - **Built / installed artifact verification:** Where packaging or deployment changes execution, test the actual built or installed artifact outside the source checkout to catch missing runtime files, undeclared dependencies, or broken entry points. Checkout-only tests and build success alone do not establish the installed workflow.
