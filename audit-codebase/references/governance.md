@@ -4,7 +4,8 @@ Authoritative applicability, artifact-role, and policy-authoring rules for the `
 
 ## 1. Applicability and scope rules
 
-- **Opt-in only:** Installing, reading, or assessing this library **never** adopts it. A repository's `AGENTS.md` (or explicit task instruction) defines which requirements, source revision, component scope, exceptions, and transitions apply.
+- **Opt-in only:** Installing, reading, or assessing this library **never** adopts it. A repository's `AGENTS.md` (or explicit task instruction) defines which [adoption profile](profiles.md) or individual requirements, source revision, component scope, exceptions, and transitions apply.
+- **Named profiles:** Repositories may adopt a named profile from [profiles.md](profiles.md) (`Lightweight` or `Production`, extensible with future profiles) or select individual IDs. Within any named profile, membership is strictly **IN** or **OUT** (no optional requirements); uncommitted spikes live outside standards (for example, in gitignored `.scratch/`).
 - **Preserve existing repos:** Keep established frameworks, checkers, package managers, languages, and required checks unless the user explicitly requests adoption or migration. New-repo defaults (`SETUP`, `PY`, `REACT`) apply only when explicitly adopted or instructed.
 - **Pinned source revisions:** Follow the recorded source revision rather than substituting installed latest. If a pinned revision is unavailable, leave dependent conclusions unverified and continue independent work. Incomplete metadata does not cancel an explicit instruction to follow a standard.
 - **Multi-component repos:** Map each requirement to the components and cross-component contracts it governs; shared Git storage alone does not require one toolchain or single command.
@@ -37,10 +38,10 @@ Run this procedure **only** when the user expressly requests creating or updatin
 
 <a id="confirm-proposed-adoption"></a>
 ### Confirm proposed adoption
-Before writing any new or revised adoption into `AGENTS.md` or referenced policy, summarise the proposed requirement IDs, pinned source revision, component/activity scope, exceptions, transitions, and unresolved gaps, and ask the user whether to accept all, accept a subset, or revise. Wait for an explicit reply. Delegating selection, requesting a policy update, or authorising autonomous implementation does **not** confirm an unconfirmed adoption proposal. (Recording an already-confirmed selection or a standalone artifact-role exclusion needs no repeated gate.)
+Before writing any new or revised adoption into `AGENTS.md` or referenced policy, summarise the proposed adoption profile or requirement IDs, pinned source revision, component/activity scope, exceptions, transitions, and unresolved gaps, and ask the user whether to accept all, accept a subset, or revise. Wait for an explicit reply. Delegating selection, requesting a policy update, or authorising autonomous implementation does **not** confirm an unconfirmed adoption proposal. (Recording an already-confirmed selection or a standalone artifact-role exclusion needs no repeated gate.)
 
 3. **Record and verify:**
    - Resolve symlinks to locate the maintained source and verify files match the pinned revision (a moving symlink is a location, not a revision pin).
-   - Reference shared requirement IDs (`AREA-R##`), owning file path, and retrievable source revision rather than copying global prose. Original local rules are fine without invented shared IDs.
+   - Reference an [adoption profile](profiles.md) (`Lightweight` or `Production`) or shared requirement IDs (`AREA-R##`), owning file path, and retrievable source revision rather than copying global prose. Original local rules are fine without invented shared IDs.
    - Record component applicability, exceptions/transitions with end conditions, and existing check commands—explicitly distinguishing *required* controls from *implemented and verified* controls.
    - Never weaken policy silently to manufacture compliance.

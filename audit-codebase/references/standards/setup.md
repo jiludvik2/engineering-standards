@@ -1,10 +1,10 @@
 # Repository setup and dependency safeguards
 
-Opt-in new-repository defaults; apply only when explicitly adopted or instructed per [governance](../governance.md).
+Opt-in repository defaults organized into named [adoption profiles](../profiles.md) (`Lightweight` and `Production`); apply only when explicitly adopted or instructed per [governance](../governance.md). Uncommitted spikes live outside standards (for example, in gitignored `.scratch/`).
 
 ## Requirements
 
-### Repository baseline *(new repos, incl. spikes)*
+### Lightweight profile baseline
 
 <a id="setup-r01"></a>
 #### SETUP-R01. Declared runtime and development dependencies
@@ -20,19 +20,19 @@ Document a reproducible run command with working directory and prerequisites.
 
 <a id="setup-r04"></a>
 #### SETUP-R04. Source-control credential exclusion and proportionate detection
-Keep secrets and hardcoded local user-home paths out of source control. Where exposure and missing coverage warrant it, configure an established secret scanner over applicable paths and recognizable credential classes (a credential-free bounded spike needs no scanning platform).
-
-<a id="setup-r08"></a>
-#### SETUP-R08. Focused check supporting the new repository's claim
-Include a focused check demonstrating the claimed result and state experiment limits.
-
-### Production safeguards *(new-repo production / spike promotion)*
-
-Also apply [VERIFY-R07](verification.md#verify-r07) for consistent pinned local and CI checks.
+Keep secrets and hardcoded local user-home paths out of source control. Under the `Production` profile (or when adopting `SETUP-R04` individually), where exposure and missing coverage warrant it, configure an established secret scanner over applicable paths and recognizable credential classes.
 
 <a id="setup-r05"></a>
 #### SETUP-R05. Enforced manifest-lockfile consistency
-Production code enforces lockfiles through documented install/run configuration that rejects manifest-lockfile inconsistency (e.g., `uv run --locked`, `npm ci`) rather than silently re-resolving.
+Enforce lockfiles through documented install/run configuration that rejects manifest-lockfile inconsistency (e.g., `uv run --locked`, `npm ci`) rather than silently re-resolving.
+
+<a id="setup-r08"></a>
+#### SETUP-R08. Focused check supporting the new repository's claim
+Include a focused check demonstrating the claimed result and state scope limits.
+
+### Production profile safeguards
+
+Also apply [VERIFY-R07](verification.md#verify-r07) for consistent pinned local and CI checks.
 
 <a id="setup-r09"></a>
 #### SETUP-R09. Critical browser-journey verification
@@ -46,14 +46,15 @@ Production repositories with Rust, TypeScript/JavaScript, Go, or Python code run
 #### SETUP-R12. Dependency vulnerability auditing
 Production repositories run an established pinned dependency vulnerability scanner in CI (e.g., `pip-audit`, `npm audit --audit-level=high`, `cargo audit`, `govulncheck`) alongside lockfile enforcement (`SETUP-R05`), using narrow reviewed exceptions only for unfixable advisories ([VERIFY-R03](verification.md#verify-r03)).
 
-### Default browser & retrieval tools *(non-normative, new-repo opt-in)*
-Default to **Playwright** for browser interaction and end-to-end verification (`SETUP-R09`), and **Scrapling** for website content collection with anti-bot resilience (`SETUP-A05`)—distinct from an agent's own research tools.
+<a id="default-browser-retrieval-tools"></a>
+### Default browser & retrieval tools *(mandatory in `Lightweight` and `Production` profiles when applicable)*
+Default to **Playwright** for browser interaction and end-to-end verification (`SETUP-R09` under `Production`), and **Scrapling** for website content collection with anti-bot resilience (`SETUP-A05`)—distinct from an agent's own research tools.
 
 ## Triggered actions
 
 <a id="setup-a02"></a>
 ### SETUP-A02. Meet adopted production requirements before promotion
-Before promoting a new spike repository to production, meet adopted production requirements—including failure cases, API/persistence ([DATA-A01](data.md#data-a01)), and browser (`SETUP-R09`) verification—and report unmet obligations rather than waiving them.
+Before promoting a `Lightweight` repository or component to the `Production` profile, meet adopted `Production` requirements—including failure cases, API/persistence ([DATA-A01](data.md#data-a01)), and browser (`SETUP-R09`) verification—and report unmet obligations rather than waiving them.
 
 <a id="setup-a05"></a>
 ### SETUP-A05. Choose proportionate and permitted retrieval

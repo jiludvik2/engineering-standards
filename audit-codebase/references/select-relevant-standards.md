@@ -1,6 +1,6 @@
 # Select relevant standards
 
-Fast task router for the `audit-codebase` standards library. For ordinary implementation, read this selector and the matching area file directly without running an audit. Opt-in applicability, pinned revisions, exclusions, and policy authoring live in [governance.md](governance.md).
+Fast task router for the `audit-codebase` standards library. For ordinary implementation, read this selector and the matching area file directly without running an audit. Named adoption profiles (`Lightweight`, `Production`) live in [profiles.md](profiles.md); opt-in applicability, pinned revisions, exclusions, and policy authoring live in [governance.md](governance.md).
 
 ## Standard areas
 
@@ -14,7 +14,7 @@ Fast task router for the `audit-codebase` standards library. For ordinary implem
 | **OPS** | Safe diagnostics, unattended failure detection, timeouts/limits/shutdown, artifacts | [standards/operations.md](standards/operations.md) |
 | **DOCS** | Supported patterns, usable READMEs, shipping doc check | [standards/documentation.md](standards/documentation.md) |
 | **AGENT** | Usable skills and agent instructions | [standards/agent-instructions.md](standards/agent-instructions.md) |
-| **SETUP** | *(Opt-in new-repo defaults)* Lockfiles, secrets, CVE audit, Playwright, `deslop-please` | [standards/setup.md](standards/setup.md) |
+| **SETUP** | *(Opt-in profile defaults)* Lockfiles, secrets, CVE audit, Playwright, `deslop-please` | [standards/setup.md](standards/setup.md) |
 | **PY / REACT** | *(Opt-in stack defaults)* Starter stack + Ruff, mypy, TypeScript, ESLint, pytest, Vitest | [standards/technology.md](standards/technology.md) |
 
 ## Task lookup
@@ -32,7 +32,7 @@ Read only the matching area file(s) and sections within adopted or instructed sc
 | Failure diagnostics, timeouts/limits/shutdown, unattended jobs, or installed artifacts | [operations.md](standards/operations.md) |
 | Repository documentation or README maintenance | [documentation.md](standards/documentation.md) |
 | Skills or agent instructions | [agent-instructions.md](standards/agent-instructions.md), [skill-review.md](skill-review.md) |
-| New-repo setup, spike promotion, lockfiles, secrets, CVE audits, or stack defaults | [setup.md](standards/setup.md), [technology.md](standards/technology.md) |
+| Profile selection (`Lightweight` vs. `Production`), promotion, lockfiles, secrets, CVE audits, or stack defaults | [profiles.md](profiles.md), [setup.md](standards/setup.md), [technology.md](standards/technology.md) |
 | Record or update repository-local standards policy | [governance.md](governance.md#3-authoring-or-updating-repository-standards-policy) |
 
 <a id="automated-checkers"></a>

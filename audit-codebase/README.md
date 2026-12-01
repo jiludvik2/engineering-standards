@@ -25,6 +25,7 @@ reading this skill never adopts bundled standards.
 | --- | --- |
 | [SKILL.md](SKILL.md) | Assessment workflow (standards, verification credibility, maintainability) and 4-part report shape. |
 | [references/select-relevant-standards.md](references/select-relevant-standards.md) | Fast task router for both audits and ordinary implementation. |
+| [references/profiles.md](references/profiles.md) | Named opt-in adoption profiles (`Lightweight`, `Production`) with binary IN/OUT membership. |
 | [references/governance.md](references/governance.md) | Applicability, pinned revisions, artifact roles/exclusions, and policy-authoring confirmation gate. |
 | `references/standards/*.md` | 10 concise topic files (`design`, `domain`, `data`, `communication`, `verification`, `operations`, `documentation`, `agent-instructions`, `setup`, `technology`) pairing `AREA-R##` requirements, `AREA-A##` triggered actions, and concrete checks. |
 | [references/skill-review.md](references/skill-review.md) | Standalone review criteria for skills and agent instructions. |
