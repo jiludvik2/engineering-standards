@@ -20,7 +20,7 @@ Document a reproducible run command with working directory and prerequisites.
 
 <a id="setup-r04"></a>
 #### SETUP-R04. Source-control credential exclusion and proportionate detection
-Keep secrets out of source control. Where exposure and missing coverage warrant it, configure an established secret scanner over applicable paths and recognizable credential classes (a credential-free bounded spike needs no scanning platform).
+Keep secrets and hardcoded local user-home paths out of source control. Where exposure and missing coverage warrant it, configure an established secret scanner over applicable paths and recognizable credential classes (a credential-free bounded spike needs no scanning platform).
 
 <a id="setup-r08"></a>
 #### SETUP-R08. Focused check supporting the new repository's claim
@@ -37,6 +37,10 @@ Production code enforces lockfiles through documented install/run configuration 
 <a id="setup-r09"></a>
 #### SETUP-R09. Critical browser-journey verification
 Production applications with a browser interface maintain a small Playwright suite exercising critical user journeys (see [SETUP-A04](#setup-a04)).
+
+<a id="setup-r10"></a>
+#### SETUP-R10. Architectural linting (`deslop-please`)
+Production repositories with Rust, TypeScript/JavaScript, Go, or Python code run pinned `deslop-please` locally and in blocking CI ([VERIFY-R07, R08](verification.md#verify-r07)) covering `module-cycle`, `tangle`, `field-leak`, `shallow-module`, `wide-directory`, and `long-file`. New production code passes with no baseline allowlist; when promoting a spike (or adopting on existing code), a reviewed `--allow <path>` baseline is permitted only for pre-existing debt ([VERIFY-R03](verification.md#verify-r03), [VERIFY-A07](verification.md#verify-a07)), keeping `--update-allow` separate from check commands ([VERIFY-R06](verification.md#verify-r06)). For multi-configuration Rust builds, run once per required target or feature configuration.
 
 ### Browser and website tools *(new-repo opt-in, not agent's own research tools)*
 
@@ -72,10 +76,11 @@ Choose the least complex permitted retrieval method meeting adopted tool require
 
 <a id="setup-a06"></a>
 ### SETUP-A06. Add infrastructure and specialist tools only for demonstrated need
-Reuse existing infrastructure before adding Docker, ORMs, queues, UI libraries, contract generators, import checks, or property-based testing.
+Reuse existing infrastructure before adding Docker, ORMs, queues, UI libraries, contract generators, bespoke custom import-check scripts, or property-based testing. Where structural or architectural linting is needed on Rust, TypeScript/JavaScript, Go, or Python codebases, prefer `deslop-please` over custom one-off module/import checkers.
 
 ## Key mechanisms and assessment checks
 
+- **Architectural linting (`SETUP-R10`):** When `deslop-please` is installed, run `deslop-please --json` (or `--allow <path> --json` when committed) for structural lints. When `SETUP-R10` is adopted, verify pinned `deslop-please` runs in documented local verification and blocking CI (not merely mentioned in prose), confirm new production repos carry no unnecessary allowlist baseline, and review any `--update-allow` additions under [VERIFY-A07](verification.md#verify-a07).
 - **Lockfiles (`SETUP-R01`, `R02`, `R05`):** Verify lockfiles are Git-tracked (not just on disk) and compare declared deps/plugins with documented commands. Presence of a lockfile alone does not prove lock enforcement or a working install.
 - **Secret scanning (`SETUP-R04`):** Demonstrate new/changed scanners with harmless *synthetic* credentials + a valid non-secret control ([VERIFY-A03](verification.md#verify-a03))—never use real credentials. Source scanning does not check runtime logs ([OPS-R01](operations.md#ops-r01)).
 - **Selected tools & browser checks (`SETUP-R03`, `R06`, `R07`, `R09`):** Verify actual call sites and command paths, not just manifest entries. A declared Playwright package, empty suite, or mocked component test does not prove an exercised browser journey.

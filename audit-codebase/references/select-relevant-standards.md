@@ -16,12 +16,12 @@ Fast task router for the `audit-codebase` standards library. For ordinary implem
 | **OPS** | Safe diagnostics, unattended failure detection, artifact checks | [standards/operations.md](standards/operations.md) |
 | **DOCS** | Supported patterns, usable READMEs, shipping doc check | [standards/documentation.md](standards/documentation.md) |
 | **AGENT** | Usable skills and agent instructions | [standards/agent-instructions.md](standards/agent-instructions.md) |
-| **SETUP** | *(Opt-in new-repo defaults)* Lockfiles, secret scanning, Playwright, Scrapling | [standards/setup.md](standards/setup.md) |
+| **SETUP** | *(Opt-in new-repo defaults)* Lockfiles, secret scanning, Playwright, Scrapling, `deslop-please` | [standards/setup.md](standards/setup.md) |
 | **PY / JS / REACT** | *(Opt-in stack defaults)* uv, Ruff, mypy, FastAPI, TypeScript, ESLint, Vitest | [standards/technology.md](standards/technology.md) |
 
 ## Task lookup
 
-Read only the matching area file(s) and sections within adopted or instructed scope (do not recursively load every linked citation).
+Read only the matching area file(s) and sections within adopted or instructed scope (do not recursively load every linked citation). When `deslop-please` is installed, run `deslop-please --json` (with `--allow <path>` when committed) on Rust, TypeScript/JavaScript, Go, or Python subjects for architectural lints (`module-cycle`, `tangle`, `field-leak`, `shallow-module`, `wide-directory`, `long-file`).
 
 | Task or concern | Load |
 |---|---|
