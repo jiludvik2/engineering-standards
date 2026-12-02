@@ -16,5 +16,6 @@ When changing agent instructions or their supported usage, update and review aff
 
 ## Key mechanisms and assessment checks
 
+- **Environment as source of truth & pruning:** Treat live config files, manifest scripts, directory layout, and CLI `--help` output as the source of truth—cache only unwritten conventions, rationale, and gotchas no config confesses. Flag stale caches and no-op sediment that restate default model behavior without changing outcomes.
 - **Authoring & review:** Name actor, trigger, action, and object; link conditional detail where its condition arises rather than forcing recursive reads; keep package mechanics and validation with native skill-authoring guidance. Keep standalone skill reviews strictly read-only (never run init/metadata-generation/install helpers).
 - **Evidence proportional to uncertainty:** Apply the [documentation evidence table](documentation.md#evidence-limits) and [VERIFY-A09](verification.md#verify-a09). Use a realistic scenario walkthrough for material workflow changes; run a bounded fresh-agent exercise pre-merge only when consequential uncertainty remains and execution is authorised. Invoking a skill alone does not prove its instructions worked.
