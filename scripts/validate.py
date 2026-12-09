@@ -13,7 +13,9 @@ PERSONAL_SKILLS = (
     'pstack', 'preflight', 'poteto-mode', 'pursue-goal', 'prepare-implementation',
     'deliver-outcome', 'resolve-issue',
     'define-change', 'design-solution', 'guide-decision', 'refine-skills',
-    'skill-creator', 'create-readme', 'skill_install.py',
+    'skill-creator', 'create-readme', 'maintain-docs',
+    'check_doc_claims', 'check_doc_claims.py', 'skill-check', 'repo-hygiene',
+    'checkpoint.py', 'resume.mjs', 'skill_install.py',
 )
 
 

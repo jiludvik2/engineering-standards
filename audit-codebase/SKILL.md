@@ -15,7 +15,7 @@ description: >-
 
 Assess standards conformance, verification credibility, and structural maintainability together in
 one investigation and one prioritised set of recommendations. Retaining the current design or local
-standard is a valid outcome. Ordinary repairs never need a baseline audit—read
+standard is a valid outcome. Ordinary repairs never need a baseline audit. Read
 [select-relevant-standards.md](references/select-relevant-standards.md) directly alongside
 `AGENTS.md`. The recipient's active workflow retains planning, delegation, implementation, and
 delivery; this skill adds no second coordinator.
@@ -34,38 +34,42 @@ delivery; this skill adds no second coordinator.
 
 For a new broad codebase, verification, or standards audit, default to one fresh assessment owner
 receiving the user request, repo/revision, governing instructions, exclusions, and standards
-sources; keep cross-component reconciliation with that owner. Focused assessments and refreshes
-stay in the current context. Disclose if fresh isolation is unavailable. If neither the user
-request nor scoped `AGENTS.md` specifies a [profile](references/profiles.md) or individual
-standards, tell the user that the audit is defaulting to `Lightweight` before dispatching or
-starting the investigation.
+sources; keep cross-component reconciliation with that owner. Focused assessments, delta checks,
+and refreshes stay in the current context. Disclose if fresh isolation is unavailable, and apply
+the profile-default rule in Stage 1 Step 3 without pausing for confirmation.
 
 ## 1. Establish scope and standards
 
-1. **Bound the subject:** Use the repository, subsystem, or concern the user names. Focused reviews
-   stay within their boundary and do not claim general conformance.
-2. **Map components & artifact roles:** Establish purpose, stack, execution model, revision, local
-   changes, consumer entry points, and cross-component contracts from code/manifests. Separate
-   **conformance subjects** from **supporting evidence** (evaluation fixtures, reference apps,
-   generated code, archived work) per [governance.md](references/governance.md#2-artifact-roles-within-selected-scope).
-   Never execute archived implementations (including via callers/wrappers), and never impose
-   new-repo defaults on an existing repository.
-3. **Separate obligations from candidates:** Read user instructions, scoped `AGENTS.md`, accepted
+1. **Bound the subject.** Use the repository, subsystem, or concern the user names. Focused reviews
+   stay within their boundary and do not claim general conformance. For a **remediation or promotion
+   delta** request (verifying whether a branch or diff resolves prior audit findings or meets
+   [SETUP-A02](references/standards/setup.md#setup-a02) `Lightweight`-to-`Production` promotion
+   obligations), scope deep checks to changed or affected components and their boundary contracts
+   without re-auditing untouched subsystems (keep general PR line-by-line bug review out of scope).
+2. **Map components and artifact roles.** Establish purpose, stack, execution model, revision,
+   local changes, consumer entry points, and cross-component contracts from code/manifests. Separate
+   **conformance subjects** from **supporting evidence** per
+   [governance.md](references/governance.md#2-artifact-roles-within-selected-scope) (which governs
+   evaluator/fixture exclusions and `archive` non-execution; apply existing-repo preservation per
+   [Section 1](references/governance.md#1-applicability-and-scope-rules)).
+3. **Separate obligations from candidates.** Read user instructions, scoped `AGENTS.md`, accepted
    requirements/ADRs, and any adopted [profile](references/profiles.md) (`Lightweight` or
    `Production`) or individual standards at their **pinned source revision** per
    [governance.md](references/governance.md#1-applicability-and-scope-rules). If neither the user
    request nor scoped `AGENTS.md` specifies a profile or individual standards, default the
-   assessment lens to `Lightweight` and explicitly notify the user before proceeding with the
-   investigation (noting they can switch to `Production` if needed; defaulting an assessment never
-   adopts standards into `AGENTS.md`). Under a named profile (adopted or default), evaluate
-   requirements **IN** that profile (treating adopted or user-instructed items as obligations and
-   unadopted default items as `Proposal` rather than `Violation`) and do not propose requirements
-   **OUT** of it unless a promotion trigger (`SETUP-A02`) applies. If an adopted source is missing
-   or rules conflict, cite both and leave only dependent conclusions unassessed.
-4. **Navigate & screen before deep dives:** Use
+   assessment lens to `Lightweight`, state that default upfront (noting `Production` can be
+   requested instead), and **proceed in the same turn without pausing for user confirmation**
+   (defaulting an assessment never adopts standards into `AGENTS.md`). Under a named profile
+   (adopted or default), evaluate requirements **IN** that profile (treating adopted or
+   user-instructed items as obligations and unadopted default items as `Proposal` rather than
+   `Violation`) and do not propose requirements **OUT** of it unless a promotion trigger
+   (`SETUP-A02`) applies. If an adopted source is missing or rules conflict, cite both and leave
+   only dependent conclusions unassessed.
+4. **Navigate and screen before deep dives.** Use the `Profiles` column and lookup table in
    [select-relevant-standards.md](references/select-relevant-standards.md) to load only matching
-   files under `references/standards/`. Exclude a requirement only from source conditions or
-   accepted scope, not anticipated migration cost.
+   files under `references/standards/` (skip `Production`-only files during a `Lightweight` audit
+   unless `SETUP-A02` applies). Exclude a requirement only from source conditions or accepted scope,
+   not anticipated migration cost.
 
 | Statement | How to assess it |
 |---|---|
@@ -76,12 +80,16 @@ starting the investigation.
 
 ## 2. Investigate and develop findings
 
-Select deeper investigations by consequence, exposure, uncertainty, shared impact, and planned
-work—including material obligations with no apparent tests or safeguards. Distinguish
-**repository-wide**, **component-specific**, and **shared/cross-component** controls (a correct
-helper does not prove callers use it correctly). When `deslop-please` is installed, run the
-read-only mechanical baseline in [automated checkers](references/select-relevant-standards.md#automated-checkers)
-before deeper investigation, falling back to manual inspection when unavailable.
+Select deeper investigations by consequence, exposure, uncertainty, shared impact, and planned work
+(including material obligations with no apparent tests or safeguards). On large multi-package
+repositories, inventory components and run mechanical baselines breadth-first, deep-trace the
+highest-consequence paths within turn limits, and list surveyed-only lower-risk subsystems under
+`Unverified limits` rather than exhausting context or claiming full coverage from a shallow pass.
+Distinguish **repository-wide**, **component-specific**, and **shared/cross-component** controls (a
+correct helper does not prove callers use it correctly). When installed, run the read-only
+mechanical baselines in
+[automated checkers](references/select-relevant-standards.md#automated-checkers) (Betterleaks and
+`deslop-please`) before deeper investigation, falling back to manual inspection when unavailable.
 
 Follow selected consumer workflows through callers, implementation, config, state changes, CI, and
 retained results across three lenses (not three separate reviews):
@@ -106,27 +114,29 @@ retained results across three lenses (not three separate reviews):
   burden (consolidate shallow wrappers without creating god-files; decline any lint whose noise
   outweighs protection; do not build formal models for imagined paths).
 
-**Focused companion methods (optional, proportional):** Trace unfamiliar execution flows and
+**Focused companion methods (optional, proportional).** Trace unfamiliar execution flows and
 downstream caller impact directly from entrypoints and state changes, exercise real behaviour
-within read-only bounds, delegate detailed Python/React/Next.js test audits or pruning to
-[audit-tests](../audit-tests/SKILL.md) when available, review READMEs against
-[documentation.md](references/standards/documentation.md), review skills read-only against
-[skill-review.md](references/skill-review.md), and apply bundled
-[design.md](references/standards/design.md) and
+within read-only bounds, delegate detailed test coverage, assertion strength, or pruning audits
+across any language to [audit-tests](../audit-tests/SKILL.md) when available, review READMEs and
+operational documentation against [documentation.md](references/standards/documentation.md), review
+skills read-only against [skill-review.md](references/skill-review.md), and apply bundled
+[design.md](references/standards/design.md) or
 [test consolidation](references/standards/verification.md#replace-tests-after-consolidation)
 methods.
 
 **Safe bounded execution:** Inspect imports, subprocess targets, discovery, and symlinks before
-running any check. If a required check reaches prohibited archived code, block it, report the gate
-unverified, and continue independent permitted checks without rewriting required commands. Run the
-cheapest relevant check (plus a valid control for suspected bypasses where feasible); do not run
-every suite just to inflate pass counts.
+running any check (never execute prohibited archived code; report blocked gates unverified and
+continue independent permitted checks without rewriting required commands). Run the cheapest
+relevant check (plus a valid control for suspected bypasses where feasible); do not run every suite
+just to inflate pass counts.
 
-**Classify findings cleanly** (group one root cause into one finding; distinguish code defects from
-missing evidence or unclear intent; never recommend refactors on excluded evaluators/fixtures):
+**Classify findings cleanly** (group one root cause into one finding, distinguish code defects from
+missing evidence or unclear intent, and preserve artifact-role exclusions per
+[governance.md](references/governance.md#2-artifact-roles-within-selected-scope)):
 
-- **Finding type:** `Violation` (evidence establishes an applicable obligation is unmet),
-  `Verification gap` (evidence does not prove the claim or contract is ambiguous—name who can
+- **Finding type:** `Defect` (concrete correctness, security, or durability bug outside cited
+  obligations), `Violation` (evidence establishes an applicable obligation is unmet),
+  `Verification gap` (evidence does not prove the claim or contract is ambiguous; name who can
   settle it), or `Proposal` (optional improvement or adoption candidate beyond current obligations).
 - **Severity:** `High` (consequential data loss, wrong durable effect, security/authz exposure, or
   core requirement failure), `Medium` (bounded reliability, verification, or maintenance weakness),
@@ -147,24 +157,44 @@ protection over easy cosmetic wins.
 
 ### Report the assessment
 
-Write concisely in clear, concrete prose while preserving exact IDs and limits. Return four concise
-sections in order (a few paragraphs suffice for small reviews; never force empty tables, finding
-counts, or compliance percentages):
+Write concisely in clear, concrete prose while preserving exact IDs and limits. Default to a
+compact, decision-first report that helps the user choose scope and value without wading through
+check inventories or implementation detail (never force empty sections, tables, finding counts, or
+compliance percentages):
 
-1. **Overall assessment:** Assessed boundary, leading conclusion, why the top recommendation matters
-   most, and compliance vs. adoption distinction.
-2. **Existing protection:** Only current controls needed to interpret recommendations/retentions,
-   marking `Enforced` vs. `Unenforced / Unverified` (no check inventories).
-3. **Recommended changes and decisions:** Ranked actionable items—finding type, severity, affected
-   component, evidence/clause, consequence, benefit, qualitative effort, behaviour to preserve,
-   dependencies, and next justified step.
-4. **Retain, defer, and limits:** Material retentions/deferrals, unassessed scope, and what checks
-   established vs. left unverified (distinguishing source inspection, retained results, and fresh
-   runs without repeating per-item limits).
+1. **Bottom line (1 to 2 sentences):** State the assessed boundary/revision, what is already
+   `Enforced` and healthy (needing no refactoring), and whether adopted rules or the `Lightweight`
+   default lens applied.
+2. **Actionable items grouped by decision type** (omit empty groups):
+   - **Fix now:** Concrete `Defect` bugs (correctness, security, durability) and `Violation` items
+     against existing obligations.
+   - **Policy and scope decisions:** `Verification gap` or adoption items requiring a user call
+     (such as CI gate scope or new standards). Present concise A/B/C options inline; for
+     standards-adoption options, include the
+     [explicit confirmation details](references/governance.md#confirm-proposed-adoption) (IDs or
+     profile, pinned source revision, scope, exceptions, and unresolved gaps) directly with the
+     options rather than repeating them in a separate block.
+   - **Optional hardening and guardrails:** Deferrable `Proposal` improvements so the user picks
+     only what earns its cost.
 
-Finish new adoption proposals with the
-[explicit confirmation step](references/governance.md#confirm-proposed-adoption) (keeping
-unconfirmed proposals as proposals). When selected findings move forward, hand intended
+   Keep each item concise: title plus inline tag (`Defect` / `Violation` / `Verification gap` /
+   `Proposal`, severity, qualitative effort, and `Unenforced` or `Unverified` when declared policy
+   differs from execution), **Where** (exact file or component link), **Risk / Issue** (concrete
+   consequence, citing exact owning document, stable ID, and pinned source revision when a standard
+   applies), and **Value** or **Options** (including retaining the current design for consequential
+   structural or adoption choices). Omit implementation-ready detail (`constraints/behaviour to
+   retain`, `dependencies`, `next justified step`) from the initial reply unless requested.
+3. **Unverified limits (1 short line or compact bullets):** State only `Unenforced / Unverified`
+   controls and checks that were skipped, blocked, or offline (such as deselected suites or
+   unverified remote branch protection), and mention a deferral only if it affects a decision.
+4. **Selection prompt:** Ask which items and options the user wants to act on, keeping unconfirmed
+   adoption proposals as proposals per
+   [explicit confirmation](references/governance.md#confirm-proposed-adoption).
+
+Emit an expanded report (adding per-item constraints/behaviour to retain, sources, evidence limits,
+dependencies, and next justified step, plus `Enforced` vs. `Unenforced / Unverified`
+existing-protection summaries and full retention notes) only when the user explicitly requests a
+full, detailed, or archival audit report. When selected findings move forward, hand intended
 improvements, sources, constraints to retain, evidence limits, unsettled business or architectural
-decisions, and unresolved dependencies to the recipient's active workflow and responsible owner—
+decisions, and unresolved dependencies to the recipient's active workflow and responsible owner
 without starting implementation or creating a second tracker.

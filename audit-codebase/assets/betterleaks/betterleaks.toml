@@ -1,0 +1,10 @@
+# Copy this directory intact into .security/betterleaks/ in the target repository.
+# Runtime defaults (version, redaction, validation) are enforced by check-secrets.sh.
+title = "Engineering standards secret detection"
+betterleaksMinVersion = "v1.10.1"
+
+[extend]
+useDefault = true
+
+# No shared suppressions. Add only reviewed, rule/path-specific false positives.
+# Keep tests and documentation in scope.

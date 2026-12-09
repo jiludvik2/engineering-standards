@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -44,6 +45,8 @@ class CollectionToolsTests(unittest.TestCase):
         self.assertEqual(validate(target), [])
         self.assertFalse(any(path.is_symlink() for path in target.rglob('*')))
         self.assertEqual({p.name for p in target.iterdir()}, set(SKILLS))
+        self.assertTrue((target / 'audit-codebase' / 'assets' / 'betterleaks' / 'betterleaks.toml').is_file())
+        self.assertTrue(os.access(target / 'audit-codebase' / 'assets' / 'betterleaks' / 'check-secrets.sh', os.X_OK))
 
     def test_existing_installation_is_preserved_before_any_copy(self):
         target = self.base / 'skills'
@@ -94,10 +97,13 @@ class CollectionToolsTests(unittest.TestCase):
         self.assertTrue(any('leaves bundle' in error for error in validate(source)))
 
     def test_personal_helper_dependency_is_detected(self):
-        source = self.fixture()
-        entry = source / SKILLS[0] / 'SKILL.md'
-        entry.write_text(entry.read_text() + '\nUse `pstack:how`.\n')
-        self.assertTrue(any('external personal dependency' in error for error in validate(source)))
+        for dep in ('pstack:how', 'maintain-docs', 'check_doc_claims.py', 'skill-check'):
+            with self.subTest(dep=dep):
+                source = self.fixture()
+                entry = source / SKILLS[0] / 'SKILL.md'
+                entry.write_text(entry.read_text() + f'\nUse `{dep}`.\n')
+                self.assertTrue(any('external personal dependency' in error for error in validate(source)))
+                shutil.rmtree(source)
 
     def test_linked_directory_cannot_import_private_content(self):
         source = self.fixture()

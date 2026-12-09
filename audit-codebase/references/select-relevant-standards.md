@@ -4,18 +4,18 @@ Fast task router for the `audit-codebase` standards library. For ordinary implem
 
 ## Standard areas
 
-| Area | Covers | File |
-|---|---|---|
-| **DESIGN** | Enforceable boundaries, architectural linting, consolidation | [standards/design.md](standards/design.md) |
-| **DOMAIN** | Operation ownership, valid states, input validation, authn/authz & tenant isolation | [standards/domain.md](standards/domain.md) |
-| **DATA** | Atomicity, DB invariants, concurrency, migrations, recovery, retries, durable file writes & path safety | [standards/data.md](standards/data.md) |
-| **COMM** | Uncertain external outcomes, sync/async contracts, version evolution | [standards/communication.md](standards/communication.md) |
-| **VERIFY** | Check credibility, verification cadence, CI & merge gates, consumer checks | [standards/verification.md](standards/verification.md) |
-| **OPS** | Safe diagnostics, unattended failure detection, timeouts/limits/shutdown, temp files & retention, artifacts | [standards/operations.md](standards/operations.md) |
-| **DOCS** | Supported patterns, usable READMEs, shipping doc check | [standards/documentation.md](standards/documentation.md) |
-| **AGENT** | Usable skills and agent instructions | [standards/agent-instructions.md](standards/agent-instructions.md) |
-| **SETUP** | *(Opt-in profile defaults)* Lockfiles, file/data boundaries, secrets, CVE audit, Playwright, `deslop-please` | [standards/setup.md](standards/setup.md) |
-| **PY / REACT** | *(Opt-in stack defaults)* Starter stack + Ruff, mypy, TypeScript, ESLint, pytest, Vitest | [standards/technology.md](standards/technology.md) |
+| Area | Profiles | Covers | File |
+|---|---|---|---|
+| **DESIGN** | `Production` | Enforceable boundaries, architectural linting, consolidation | [standards/design.md](standards/design.md) |
+| **DOMAIN** | `Production` | Operation ownership, valid states, input validation, authn/authz & tenant isolation | [standards/domain.md](standards/domain.md) |
+| **DATA** | `Production` | Atomicity, DB invariants, concurrency, migrations, recovery, retries, durable file writes & path safety | [standards/data.md](standards/data.md) |
+| **COMM** | `Production` | Uncertain external outcomes, sync/async contracts, version evolution | [standards/communication.md](standards/communication.md) |
+| **VERIFY** | `Lightweight` (`R04`, `R05`, `R14`, `R18`) + `Production` (all) | Check credibility, verification cadence, LLM/stochastic evaluation, CI & merge gates, consumer checks | [standards/verification.md](standards/verification.md) |
+| **OPS** | `Lightweight` (`R01`, `R05`) + `Production` (all) | Safe diagnostics, unattended failure detection, timeouts/limits/shutdown, temp files & retention, artifacts | [standards/operations.md](standards/operations.md) |
+| **DOCS** | `Lightweight` (`R02`) + `Production` (all) | Supported patterns, usable READMEs, shipping doc check | [standards/documentation.md](standards/documentation.md) |
+| **AGENT** | `Lightweight` + `Production` (when skills/instructions exist) | Usable skills and agent instructions | [standards/agent-instructions.md](standards/agent-instructions.md) |
+| **SETUP** | `Lightweight` (`R01..05`, `R08`, `R13`) + `Production` (all) | *(Opt-in profile defaults)* Lockfiles, file/data boundaries, secrets, CVE audit, Playwright, `deslop-please` | [standards/setup.md](standards/setup.md) |
+| **PY / REACT** | `Lightweight` (starter stack, `PY-R01`) + `Production` (all) | *(Opt-in stack defaults)* Starter stack + Ruff, mypy, TypeScript, ESLint, pytest/`unittest`, Vitest | [standards/technology.md](standards/technology.md) |
 
 ## Task lookup
 
@@ -37,8 +37,10 @@ Read only the matching area file(s) and sections within adopted or instructed sc
 | Record or update repository-local standards policy | [governance.md](governance.md#3-authoring-or-updating-repository-standards-policy) |
 
 <a id="automated-checkers"></a>
-## Automated checkers *(optional when installed; Pre-PR / CI / audits)*
+## Automated checkers
 
-Treat CLI output as mechanical evidence only and fall back to manual inspection when unavailable:
+Treat CLI output as mechanical evidence only. Manual inspection can support an assessment when
+a tool is unavailable, but cannot satisfy an adopted requirement for automated enforcement.
 
+- **Betterleaks** ([SETUP-R04](standards/setup.md#setup-r04), mandatory in every profile): use the [standard configuration and runner](secret-scanning.md); verify enforcement and scan coverage against that requirement.
 - **`deslop-please`** (`deslop-please --json`, or `--allow <path> --json` when committed; filter by language with `--lang <rust|typescript|go|python>`; never pass `--update-allow` during read-only audits or checks): checks Rust, TypeScript/JavaScript, Go, and Python code for coupling defects (`module-cycle`, `tangle`, `field-leak`) and cohesion/size heuristics (`shallow-module`, `wide-directory`, `long-file`).

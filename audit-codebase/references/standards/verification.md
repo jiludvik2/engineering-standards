@@ -10,6 +10,7 @@ Shared properties of checks, gates, and verification facilities across all areas
 - <a id="verify-r03"></a>**VERIFY-R03. Justified exceptions:** Suppressions, exclusions, and disabled diagnostics are narrow, justified, and reviewable; avoid bare suppressions (`# type: ignore`, `# noqa`, `@ts-ignore`, `@ts-nocheck`, bare `eslint-disable`), name specific diagnostics, and enable unused-suppression checks where supported. Committed per-diagnostic baseline allowlists (such as `deslop-please --allow <path>` listing exact `<lint> <key>` entries) satisfy narrow legacy suppression while failing on new violations even when fixing an entry does not fail CI (`fixed_allowed` stays inspectable via `--json`).
 - <a id="verify-r04"></a>**VERIFY-R04. Checks suited to claims:** Checks establish the properties they claim (static checks do not prove runtime, integration, or persistence guarantees).
 - <a id="verify-r05"></a>**VERIFY-R05. Independent expected results:** Expected outcomes come from accepted requirements, known examples, or independent contracts—not derived solely from the implementation under test.
+- <a id="verify-r18"></a>**VERIFY-R18. Credible stochastic and model-backed evaluation:** Keep deterministic contract and schema checks separate from stochastic quality thresholds. Score against a frozen, versioned benchmark or gold set isolated from prompts, few-shot examples, and tuning inputs to prevent target leakage, and validate model outputs fail-closed against an explicit schema or parser at the boundary. Report raw case counts (passed, failed, expected gold-set abstentions versus pipeline failures on decidable cases, and errors) rather than aggregate averages alone. Enforce explicit call, token or spend, and wall-time ceilings on metered runs.
 
 ### Check execution & CI enforcement
 - <a id="verify-r06"></a>**VERIFY-R06. Check vs. fix separation:** Check commands do not rewrite assessed files; expose checking and autofixing as separate invocations.
@@ -44,6 +45,8 @@ Shared properties of checks, gates, and verification facilities across all areas
 - **Consumer-facing evidence (`VERIFY-R12`, `R14`):**
   - Match evidence to the failure: pure logic → focused unit tests; generated artifacts → inspect actual rendered output; local dependency substitutes → disclose differences from real dependency; external providers → mocks only test adapter assumptions.
   - Reuse existing commands/tools before building custom drivers or dashboards; retain checked revision, commands, results, and limits in the existing task/review record without inventing a new tracker.
+- **Stochastic and model-backed evaluation (`VERIFY-R18`):**
+  - Check for benchmark/gold-set contamination inside prompts, few-shot examples, or test fixtures; verify deterministic schema/boundary checks run before or independently of quality scores; reject circular unanchored LLM-as-judge grading lacking independent gold labels or deterministic rubrics, single-sample pass claims on high-variance outputs, and missing call/spend/timeout caps in runner code.
 
 <a id="verification-cadence"></a>
 ### Verification cadence
@@ -58,4 +61,4 @@ Default execution timing within adopted or instructed scope (repository `AGENTS.
 
 <a id="replace-tests-after-consolidation"></a>
 ### Replace tests after consolidation
-Retire checks of removed helpers, internal call choreography, or redundant mocks that protect no remaining contract. Move distinct outcomes and error scenarios through the surviving public interface while keeping economical focused checks for distinct algorithms, protocols, security rules, and integration failures. Trace retained assertions through real production paths—a green suite after deletion does not prove removed coverage was redundant. For detailed Python/React/Next.js pruning, use `audit-tests`. Adapted guidance retains [attribution and license](../../THIRD-PARTY-NOTICES.md).
+Retire checks of removed helpers, internal call choreography, or redundant mocks that protect no remaining contract. Move distinct outcomes and error scenarios through the surviving public interface while keeping economical focused checks for distinct algorithms, protocols, security rules, and integration failures. Trace retained assertions through real production paths—a green suite after deletion does not prove removed coverage was redundant. For detailed pruning and test-credibility audits, use `audit-tests`. Adapted guidance retains [attribution and license](../../THIRD-PARTY-NOTICES.md).
