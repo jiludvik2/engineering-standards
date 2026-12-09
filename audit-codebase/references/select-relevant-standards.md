@@ -10,12 +10,12 @@ Fast task router for the `audit-codebase` standards library. For ordinary implem
 | **DOMAIN** | `Production` | Operation ownership, valid states, input validation, authn/authz & tenant isolation | [standards/domain.md](standards/domain.md) |
 | **DATA** | `Production` | Atomicity, DB invariants, concurrency, migrations, recovery, retries, durable file writes & path safety | [standards/data.md](standards/data.md) |
 | **COMM** | `Production` | Uncertain external outcomes, sync/async contracts, version evolution | [standards/communication.md](standards/communication.md) |
-| **VERIFY** | `Lightweight` (`R04`, `R05`, `R14`, `R18`) + `Production` (all) | Check credibility, verification cadence, LLM/stochastic evaluation, CI & merge gates, consumer checks | [standards/verification.md](standards/verification.md) |
+| **VERIFY** | `Lightweight` (`R03`, `R04`, `R05`, `R14`, `R18`) + `Production` (all) | Check credibility, verification cadence, LLM/stochastic evaluation, CI & merge gates, consumer checks | [standards/verification.md](standards/verification.md) |
 | **OPS** | `Lightweight` (`R01`, `R05`) + `Production` (all) | Safe diagnostics, unattended failure detection, timeouts/limits/shutdown, temp files & retention, artifacts | [standards/operations.md](standards/operations.md) |
 | **DOCS** | `Lightweight` (`R02`) + `Production` (all) | Supported patterns, usable READMEs, shipping doc check | [standards/documentation.md](standards/documentation.md) |
 | **AGENT** | `Lightweight` + `Production` (when skills/instructions exist) | Usable skills and agent instructions | [standards/agent-instructions.md](standards/agent-instructions.md) |
 | **SETUP** | `Lightweight` (`R01..05`, `R08`, `R13`) + `Production` (all) | *(Opt-in profile defaults)* Lockfiles, file/data boundaries, secrets, CVE audit, Playwright, `deslop-please` | [standards/setup.md](standards/setup.md) |
-| **PY / REACT** | `Lightweight` (starter stack, `PY-R01`) + `Production` (all) | *(Opt-in stack defaults)* Starter stack + Ruff, mypy, TypeScript, ESLint, pytest/`unittest`, Vitest | [standards/technology.md](standards/technology.md) |
+| **PY / REACT** | `Lightweight` (starter stack, `PY-R01`; `PY-R02, R04, R05` when `pyproject.toml` exists; `REACT-R02` when `tsconfig.json` exists) + `Production` (all) | *(Opt-in stack defaults)* Starter stack + Ruff, mypy, TypeScript, ESLint, pytest/`unittest`, Vitest | [standards/technology.md](standards/technology.md) |
 
 ## Task lookup
 
@@ -44,3 +44,4 @@ a tool is unavailable, but cannot satisfy an adopted requirement for automated e
 
 - **Betterleaks** ([SETUP-R04](standards/setup.md#setup-r04), mandatory in every profile): use the [standard configuration and runner](secret-scanning.md); verify enforcement and scan coverage against that requirement.
 - **`deslop-please`** (`deslop-please --json`, or `--allow <path> --json` when committed; filter by language with `--lang <rust|typescript|go|python>`; never pass `--update-allow` during read-only audits or checks): checks Rust, TypeScript/JavaScript, Go, and Python code for coupling defects (`module-cycle`, `tangle`, `field-leak`) and cohesion/size heuristics (`shallow-module`, `wide-directory`, `long-file`).
+- **Optional dead-code and AST boundary sensors:** When installed during audits or refactoring, run `knip` (unused TypeScript/JavaScript files, dependencies, and exports) or `vulture` (unused Python symbols) alongside `deslop-please`, and use declarative `ast-grep` rules or linter builtins (`no-restricted-imports`, `TID251`) for repo-specific import or API restrictions ([design.md](standards/design.md#key-mechanisms-and-assessment-checks), [SETUP-A06](standards/setup.md#setup-a06)).

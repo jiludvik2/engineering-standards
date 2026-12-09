@@ -109,10 +109,12 @@ retained results across three lenses (not three separate reviews):
 | **Maintenance** | Which brittle, redundant, or slow checks impede feedback, and what distinct protection must survive consolidation? |
 
 - **Maintainability:** Spot scattered domain rules, callers reconstructing ordering/recovery,
-  useless shallow indirection, field leaks, module cycles/tangles, oversized files or wide sibling
-  sprawl, mocks hiding composition bugs, and brittle tests—tied to concrete caller or maintenance
-  burden (consolidate shallow wrappers without creating god-files; decline any lint whose noise
-  outweighs protection; do not build formal models for imagined paths).
+  useless shallow indirection, dead exports or orphan helpers, unjustified branching complexity,
+  optional-field or boolean-flag bags where discriminated unions belong, field leaks, module
+  cycles/tangles, oversized files or wide sibling sprawl, mocks hiding composition bugs, and brittle
+  tests, tied to concrete caller or maintenance burden (consolidate shallow wrappers without creating
+  god-files; decline any lint whose noise outweighs protection; do not build formal models for
+  imagined paths).
 
 **Focused companion methods (optional, proportional).** Trace unfamiliar execution flows and
 downstream caller impact directly from entrypoints and state changes, exercise real behaviour
