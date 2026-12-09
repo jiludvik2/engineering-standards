@@ -12,7 +12,7 @@ BASELINE = Path(__file__).resolve().parents[1] / "audit-codebase" / "assets" / "
 
 
 class SecretScanningTests(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.repo = Path(self.tmp.name)
@@ -40,7 +40,9 @@ class SecretScanningTests(unittest.TestCase):
         # Format-shaped test value, not an issued credential.
         self.secret = "ghp_" + "Ab3dE5fG7hI9jK1mN3pQ5rS7tU9vW1xY3zA5"
 
-    def run_command(self, *args, check=True):
+    def run_command(
+        self, *args: str, check: bool = True
+    ) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             args,
             cwd=self.repo,
@@ -51,14 +53,14 @@ class SecretScanningTests(unittest.TestCase):
             timeout=30,
         )
 
-    def stage(self, text):
+    def stage(self, text: str) -> None:
         (self.repo / "settings.txt").write_text(text)
         self.run_command("git", "add", "settings.txt")
 
-    def scan(self, mode="staged"):
+    def scan(self, mode: str = "staged") -> subprocess.CompletedProcess[str]:
         return self.run_command(str(self.runner), mode, check=False)
 
-    def test_clean_staged_content_passes(self):
+    def test_clean_staged_content_passes(self) -> None:
         self.stage('API_KEY="${OPENAI_API_KEY}"\n')
         result = self.scan()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -66,18 +68,18 @@ class SecretScanningTests(unittest.TestCase):
         result = self.scan("history")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_staged_secret_blocks_and_output_is_redacted(self):
+    def test_staged_secret_blocks_and_output_is_redacted(self) -> None:
         self.stage(f'GITHUB_TOKEN="{self.secret}"\n')
         result = self.scan()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("leaks found", result.stdout + result.stderr)
         self.assertNotIn(self.secret, result.stdout + result.stderr)
 
-    def test_inline_allow_comment_does_not_bypass(self):
+    def test_inline_allow_comment_does_not_bypass(self) -> None:
         self.stage(f'GITHUB_TOKEN="{self.secret}" # betterleaks:allow\n')
         self.assertNotEqual(self.scan().returncode, 0)
 
-    def test_deleted_secret_is_still_found_in_history(self):
+    def test_deleted_secret_is_still_found_in_history(self) -> None:
         self.stage(f'GITHUB_TOKEN="{self.secret}"\n')
         self.run_command("git", "commit", "-qm", "Synthetic credential")
         self.stage('API_KEY="${OPENAI_API_KEY}"\n')
@@ -87,7 +89,7 @@ class SecretScanningTests(unittest.TestCase):
         self.assertIn("leaks found", result.stdout + result.stderr)
         self.assertNotIn(self.secret, result.stdout + result.stderr)
 
-    def test_missing_binary_and_version_bounds(self):
+    def test_missing_binary_and_version_bounds(self) -> None:
         self.env.pop("BETTERLEAKS_REQUIRED_VERSION", None)
         self.env["BETTERLEAKS_BIN"] = str(self.repo / "missing")
         self.assertNotEqual(self.scan().returncode, 0)
@@ -139,11 +141,11 @@ class SecretScanningTests(unittest.TestCase):
         self.assertNotEqual(mismatch.returncode, 0)
         self.assertIn("Betterleaks 9.9.9 required", mismatch.stderr)
 
-    def test_invalid_config_blocks(self):
+    def test_invalid_config_blocks(self) -> None:
         (self.config / "betterleaks.toml").write_text("invalid = [")
         self.assertNotEqual(self.scan().returncode, 0)
 
-    def test_pre_commit_hook_blocks_commit(self):
+    def test_pre_commit_hook_blocks_commit(self) -> None:
         hook = self.repo / ".git" / "hooks" / "pre-commit"
         hook.write_text(
             "#!/bin/sh\nexec .security/betterleaks/check-secrets.sh staged\n"
@@ -159,7 +161,7 @@ class SecretScanningTests(unittest.TestCase):
             0,
         )
 
-    def test_pre_push_blocks_before_objects_reach_remote(self):
+    def test_pre_push_blocks_before_objects_reach_remote(self) -> None:
         hook = self.repo / ".git" / "hooks" / "pre-push"
         hook.write_text(
             "#!/bin/sh\nexec .security/betterleaks/check-secrets.sh history\n"
@@ -182,7 +184,7 @@ class SecretScanningTests(unittest.TestCase):
             )
             self.assertNotEqual(received.returncode, 0)
 
-    def test_narrow_exception_preserves_detection_elsewhere(self):
+    def test_narrow_exception_preserves_detection_elsewhere(self) -> None:
         config = self.config / "betterleaks.toml"
         with config.open("a") as stream:
             stream.write(
