@@ -6,10 +6,10 @@ reserving prose and human review for judgment.
 
 ## Choose the right skill
 
-- **[`audit-codebase`](audit-codebase/README.md)** assesses technical-standards gaps,
+- **[`audit-codebase`](audit-codebase/README.md)** assesses technical-standards compliance,
   verification-system credibility (coverage, execution, repeatability, CI and merge enforcement),
-  and structural maintainability in one prioritised read-only review. It also authors confirmed
-  repository-local standards policy in `AGENTS.md` when expressly requested.
+  and standards-aligned maintainability in an impact-first, read-only review. It also authors
+  confirmed repository-local standards policy in `AGENTS.md` when expressly requested.
 - **[`audit-tests`](audit-tests/README.md)** audits bounded test suites across any language or
   framework (with deep Python, React, and Next.js guides) for behavioral coverage, assertion
   strength, reliability, and coherent pruning of low-value tests.
