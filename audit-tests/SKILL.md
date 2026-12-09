@@ -1,11 +1,12 @@
 ---
 name: audit-tests
 description: >-
-  Audit tests for a code change, feature, subsystem, or bounded suite. Use when the user wants to
-  assess behavioral coverage, assertion strength, test execution, reliability, or prune and consolidate
-  low-value tests. Supports Python, React, and Next.js through repository tooling.
-  Reports evidence-backed findings and limitations; changes tests only when explicitly requested. Do
-  not use for ordinary test writing, debugging one failure, security review, or feature implementation.
+  Audit tests for a code change, feature, subsystem, or bounded suite across any language or test
+  runner. Use when the user wants to assess behavioral coverage, assertion strength, test execution,
+  reliability, or prune and consolidate low-value tests (includes deep stack guidance for Python,
+  React, and Next.js). Reports evidence-backed findings and limitations; changes tests only when
+  explicitly requested. Do not use for ordinary test writing, debugging one failure, security
+  review, or feature implementation.
 ---
 
 # Audit tests
@@ -39,11 +40,14 @@ unrelated restructuring, new infrastructure, or production behavior changes.
   - `external-network`: remote service, credentials, quotas, mutable remote data, or charges.
   Mark `slow` separately from observed timings/config/CI placement (never infer from test level) and
   note the expected lane (local, PR CI, scheduled, release).
-- **Stack references (load only what applies):**
+- **Stack and runner guidance:** Apply the seven-step causal trace below and
+  [junk-test patterns](references/junk-test-patterns.md) across any language or runner (Python,
+  TypeScript/Node, Rust, Go, frontend, CLI) through existing repository tooling. Load stack
+  add-ons only when those technologies appear in scope:
   - [Python](references/python.md) for pytest/unittest, fixtures, patching, DBs, or async code.
   - [React and Next.js](references/react-nextjs.md) for component, browser, route, action,
     middleware, rendering, caching, auth, or hydration behavior.
-  For cross-stack Python + frontend flows, check that both sides prove the same request, response,
+  For cross-stack backend + frontend flows, check that both sides prove the same request, response,
   serialization, status, and error contract (independently passing mocks do not prove integration).
 
 ## 2. Trace credible proof and execute proportionately
@@ -93,10 +97,13 @@ suffice for focused audits; no empty sections, composite scores, or test invento
    only vs. unassessed (including execution profiles and `external-network`/`slow` policy),
    distinguishing retained results from fresh runs.
 
-`No material findings in the inspected scope` is valid (not a completeness claim). Hand selected
-follow-ups—with intended improvements, source evidence, behavior/constraints to retain, and limits—
-to the recipient's active workflow or lead (or return to the broader assessment owner when
-delegated).
+`No material findings in the inspected scope` is valid (not a completeness claim). When returning
+results to a broader `audit-codebase` owner, map a `confirmed problem` in test coverage or credibility
+to `Verification gap` (or `Violation` when an adopted `VERIFY`, `SETUP`, `PY`, or `REACT` obligation
+is unmet), map a `suspected gap` to `Verification gap`, map pure maintenance or pruning improvements
+to `Proposal`, and map an unguarded production bug to `Defect`. Pass intended improvements, source
+evidence, behavior or constraints to retain, and limits to the recipient's active workflow or lead
+(or return to the broader assessment owner when delegated).
 
 ## 4. Apply authorized fixes (only when explicitly requested)
 

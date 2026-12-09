@@ -8,23 +8,35 @@ Opt-in repository defaults organized into named [adoption profiles](../profiles.
 
 <a id="setup-r01"></a>
 #### SETUP-R01. Declared runtime and development dependencies
-Declare project dependencies, including development tools and plugins required by documented checks and run commands.
+Declare project dependencies and minimum runtime versions, including development tools and plugins required by documented checks and run commands (zero-dependency standard-library Python components satisfy this by documenting their minimum Python version).
 
 <a id="setup-r02"></a>
 #### SETUP-R02. Committed applicable lockfiles
-Commit applicable lockfiles to Git.
+Commit applicable lockfiles to Git whenever package-manager dependencies exist (zero-dependency standard-library components without manifests need no lockfile).
 
 <a id="setup-r03"></a>
 #### SETUP-R03. Documented reproducible run command
 Document a reproducible run command with working directory and prerequisites.
 
 <a id="setup-r04"></a>
-#### SETUP-R04. Source-control credential exclusion and proportionate detection
-Keep secrets and hardcoded local user-home paths out of source control. Under the `Production` profile (or when adopting `SETUP-R04` individually), where exposure and missing coverage warrant it, configure an established secret scanner over applicable paths and recognizable credential classes.
+#### SETUP-R04. Source-control credential exclusion and mandatory secret scanning
+Keep secrets and hardcoded local user-home paths out of source control.
+Every adoption profile requires automated secret scanning with the
+[standard Betterleaks baseline](../secret-scanning.md). Keep its minimum version (`>= 1.10.1`
+`< 2.0.0` locally) and safe runtime defaults, enforce exact pinned versions in CI via
+`BETTERLEAKS_REQUIRED_VERSION` and checksum verification, and review and record any repository-specific
+exceptions. Where CI exists, make the scan a blocking check on incoming changes. Otherwise, require
+a documented blocking scan before delivery. Missing scanner tooling or execution errors leave this
+requirement unmet.
+
+Scan existing tracked content and Git history at initial adoption. Subsequent scans cover incoming
+commits, including credentials added and removed within the same change. Use narrowly scoped,
+reviewed exceptions for confirmed false positives; do not blanket-exclude documentation or tests.
+This requirement does not require introducing CI into a repository that has none.
 
 <a id="setup-r05"></a>
 #### SETUP-R05. Enforced manifest-lockfile consistency
-Enforce lockfiles through documented install/run configuration that rejects manifest-lockfile inconsistency (e.g., `uv run --locked`, `npm ci`) rather than silently re-resolving.
+When manifests and lockfiles exist, enforce lockfiles through documented install/run configuration that rejects manifest-lockfile inconsistency (for example `uv run --locked`, `npm ci`) rather than silently re-resolving (zero-dependency standard-library Python components satisfy this without `pyproject.toml` or `uv.lock`).
 
 <a id="setup-r08"></a>
 #### SETUP-R08. Focused check supporting the new repository's claim
@@ -52,7 +64,7 @@ Production repositories run an established pinned dependency vulnerability scann
 
 <a id="default-browser-retrieval-tools"></a>
 ### Default browser & retrieval tools *(mandatory in `Lightweight` and `Production` profiles when applicable)*
-Default to **Playwright** for browser interaction and end-to-end verification (`SETUP-R09` under `Production`), and **Scrapling** for website content collection with anti-bot resilience (`SETUP-A05`)—distinct from an agent's own research tools.
+When browser interaction, browser UI verification, or website content scraping applies, default to **Playwright** for browser interaction and end-to-end verification (`SETUP-R09` under `Production`), and **Scrapling** for website content collection with anti-bot resilience (`SETUP-A05`), distinct from an agent's own research tools.
 
 ## Triggered actions
 

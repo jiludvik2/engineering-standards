@@ -1,7 +1,8 @@
 # Find useful protection and waste in tests
 
-Use `audit-tests` to assess a bounded change, feature, subsystem, or test suite. It supports
-Python, React, and Next.js through the repository's existing tools.
+Use `audit-tests` to assess a bounded change, feature, subsystem, or test suite across any
+language or framework through the repository's existing tools (with bundled deep-dive guides for
+Python, React, and Next.js).
 
 The audit asks which plausible failure each test detects by tracing its input through production
 code to the assertion. That distinguishes useful overlap from tests that add maintenance work

@@ -16,7 +16,7 @@ A README or established entry point explains purpose and supported use and provi
 
 <a id="docs-a01"></a>
 ### DOCS-A01. Update and review affected repository documentation
-When changing documentation or supported capabilities, entry points, prerequisites, commands, or behaviour, update and review affected guidance in the same change (before landing—not at intermediate commits), keeping prose clear, concrete, and consistent with the repository's supported behaviour.
+When changing documentation or supported capabilities, entry points, prerequisites, commands, or behaviour, update and review affected guidance in the same change (before landing, not at intermediate commits), keeping prose clear, concrete, and consistent with the repository's supported behaviour.
 
 **Shared review conditions** *(also apply to [AGENT-A01](agent-instructions.md#agent-a01))*:
 - Minor factual/typo fixes need focused review of the affected passage, not a full authoring workflow.

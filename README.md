@@ -1,23 +1,26 @@
 # Improve a codebase with engineering standards
 
 Coding agents copy the patterns they find. Repeated fixes and manual review become costly when a
-codebase makes the same mistakes easy to repeat. This library turns recurring mistakes into
-enforceable architecture, types, and credible verification—reserving prose and human review for
-judgment.
+codebase makes the same mistakes easy to repeat. This library turns recurring mistakes into enforceable architecture, types, and credible verification,
+reserving prose and human review for judgment.
 
 ## Choose the right skill
 
-- **[`audit-codebase`](audit-codebase/README.md)** — assess technical-standards gaps,
+- **[`audit-codebase`](audit-codebase/README.md)** assesses technical-standards gaps,
   verification-system credibility (coverage, execution, repeatability, CI and merge enforcement),
-  and structural maintainability in one prioritised read-only review. Also authors confirmed
+  and structural maintainability in one prioritised read-only review. It also authors confirmed
   repository-local standards policy in `AGENTS.md` when expressly requested.
-- **[`audit-tests`](audit-tests/README.md)** — audit bounded Python, React, or Next.js test suites
-  for behavioral coverage, assertion strength, reliability, and coherent pruning of low-value tests.
+- **[`audit-tests`](audit-tests/README.md)** audits bounded test suites across any language or
+  framework (with deep Python, React, and Next.js guides) for behavioral coverage, assertion
+  strength, reliability, and coherent pruning of low-value tests.
 
 For ordinary coding, read the
 [standards selector](audit-codebase/references/select-relevant-standards.md) directly alongside the
 repository's `AGENTS.md` without running an audit. Installing or reading these skills never adopts
 the bundled standards.
+
+For secret detection, use the copyable [Betterleaks baseline](audit-codebase/references/secret-scanning.md),
+including the pinned scanner version, local hook commands, and CI guidance.
 
 ## Requirements and installation
 
