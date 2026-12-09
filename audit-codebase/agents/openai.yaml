@@ -1,6 +1,6 @@
 interface:
   display_name: "Audit Codebase"
   short_description: "Assess codebases and author local standards policy"
-  default_prompt: "Use $audit-codebase to assess this codebase for standards gaps, verification credibility, and maintainability improvements, then explain the prioritised recommendations and evidence. Author repository-local standards policy only when expressly requested."
+  default_prompt: "Use $audit-codebase to assess this codebase primarily for technical-standards compliance, verification credibility, and standards-aligned maintainability, then present impact-first compliance gaps, trade-off decisions, and an audit-report.md evidence artifact when supported. Author repository-local standards policy only when expressly requested."
 policy:
   allow_implicit_invocation: true

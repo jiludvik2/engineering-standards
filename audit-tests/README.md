@@ -39,6 +39,11 @@ For maintenance cost:
 > coherent removals or consolidations and explain which distinct failure detection must remain.
 > Keep this assessment read-only.
 
+Expect an impact-first report: an opening verdict, plain-English test gaps (ranking confirmed
+problems and suspected gaps by concrete risk), full trade-off blocks for any scope decisions,
+intentional retentions and limits, plus an optional `audit-report.md` evidence artifact on multi-file
+suite audits.
+
 ## Authorize cleanup when you want changes
 
 An audit is read-only by default. To apply supported cleanup, request it explicitly:

@@ -80,30 +80,54 @@ coverage gates, edit runner config, or run mutation/source-deletion probes durin
 
 ## 3. Report findings
 
-Write concisely in clear, concrete prose. Return four concise parts in order (a few paragraphs
-suffice for focused audits; no empty sections, composite scores, or test inventories):
+Write concisely in clear, concrete prose. Rank items strictly by real-world impact first (effort
+second as ROI context), explain each finding in plain English without cryptic shorthand or
+duplicate summary tables, and omit empty sections or test-count inventories:
 
-1. **Overall assessment:** Audited scope, objective, strongest supported conclusion, and why the top
-   recommendation matters most.
-2. **Existing protection:** Only retained tests/controls needed to understand recommendations or
-   retentions (separating present, collected, executed, and credible protection).
-3. **Recommended changes and decisions:** Ranked by consequential missing protection over easy
-   cleanup—what changes, affected behavior/location, evidence, `confirmed problem` vs. `suspected
-   gap`, consequence, distinct failure detection to preserve, qualitative effort, and next action.
-   Severity (`High`: important behavior can regress unguarded or tests do not run/exercise claimed
-   path; `Medium`: meaningful boundary/assertion/reliability weakness; `Low`: localized fragility)
-   stays distinct from confidence and priority; print only when helpful.
-4. **Retain, defer, and limits:** Material retentions/deferrals, what was executed vs. inspected
-   only vs. unassessed (including execution profiles and `external-network`/`slow` policy),
-   distinguishing retained results from fresh runs.
+- **Two-tier output (`audit-report.md` + clean chat report):** For multi-file or suite-level audits
+  when the host runtime supports persistent conversation artifacts outside the target repository,
+  save the **full human-readable report plus a raw Evidence Appendix** (executed test commands,
+  per-test causal traces, retained-protection inventory, execution-profile matrix, and unassessed
+  files/exclusions) to `audit-report.md` and link it at the top of the opening section. In CLI or
+  runtimes without conversation artifacts (or small focused audits), present the clean report
+  directly in chat without creating repository files, and emit raw traces on request.
+
+Present the chat report in this impact-first structure:
+
+1. **Verdict (2 to 3 lines):** State the audited scope, objective, link to `audit-report.md` (when
+   saved), what existing tests credibly protect today, and the top gap or decision.
+2. **Test gaps and recommended changes (sorted highest Impact first):** Give each item a short ID
+   (`T1`, `T2`, ...), `Impact · Effort` cue (`High`: important behavior can regress unguarded or
+   tests fail to run/exercise the claimed path; `Medium`: meaningful boundary, assertion, or
+   reliability weakness; `Low`: localized fragility), and status (`Confirmed problem` vs. `Suspected
+   gap`) with three plain-English beats:
+   - **Today:** Concrete unguarded, mocked, brittle, or duplicated test boundary (noting execution
+     profile when material).
+   - **Impact:** Plausible production failure that can slip through undetected, or concrete
+     maintenance/flakiness drag, and how it triggers.
+   - **Change:** Concrete addition, assertion fix, or coherent test+fixture pruning group, explicitly
+     naming the **distinct failure detection preserved** and ending with a quiet file link.
+3. **Decisions needing a call (sorted highest Impact first, omit when none):** Only genuine suite or
+   cost trade-offs (such as pruning a slow overlapping suite, `external-network`/`slow` CI lane
+   placement, or adding a `local-service` harness), presented with **Situation -> Impact &
+   trade-off -> Options table (`Option | What changes | Risk / impact reduced | Ongoing cost /
+   risk`) -> Why recommended**.
+4. **Retentions and caveats (compact bullets):** Material tests kept intentionally (naming their
+   distinct failure protection) and inspected-only vs. executed vs. unassessed scope (including
+   execution profiles and `external-network`/`slow` policy limits, distinguishing retained results
+   from fresh runs).
+5. **Closing prompt (1 line):** Ask which item IDs and options to act on without modifying files
+   unless requested.
 
 `No material findings in the inspected scope` is valid (not a completeness claim). When returning
-results to a broader `audit-codebase` owner, map a `confirmed problem` in test coverage or credibility
-to `Verification gap` (or `Violation` when an adopted `VERIFY`, `SETUP`, `PY`, or `REACT` obligation
-is unmet), map a `suspected gap` to `Verification gap`, map pure maintenance or pruning improvements
-to `Proposal`, and map an unguarded production bug to `Defect`. Pass intended improvements, source
-evidence, behavior or constraints to retain, and limits to the recipient's active workflow or lead
-(or return to the broader assessment owner when delegated).
+results to a broader `audit-codebase` owner, map a `Confirmed problem` in test coverage or
+credibility to `Violation` (when an adopted `VERIFY`, `SETUP`, `PY`, or `REACT` obligation is unmet)
+or `Verification gap` / `Proposal` (under an unadopted lens), map a `Suspected gap` to `Verification
+gap`, map pure maintenance or pruning improvements to `Proposal`, and map an unguarded production
+bug to `Violation` (when breaking an in-scope standard) or to an incidental `Defect` (only when
+outside in-scope standards). Return both the concise findings and raw causal traces so the owner can
+populate `audit-report.md`, and hand approved changes to the recipient's active workflow or lead (or
+return to the broader assessment owner when delegated).
 
 ## 4. Apply authorized fixes (only when explicitly requested)
 

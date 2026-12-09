@@ -1,9 +1,11 @@
 # Audit a codebase against engineering standards
 
-Use `audit-codebase` to assess technical-standards gaps, verification-system credibility (coverage,
-execution, repeatability, CI and merge enforcement), and structural maintainability in one
-read-only review. When expressly requested, it can also record confirmed repository-local standards
-policy in `AGENTS.md` without copying shared prose.
+Use `audit-codebase` to assess technical-standards compliance, verification-system credibility
+(coverage, execution, repeatability, CI and merge enforcement), and standards-aligned maintainability
+in an impact-first, read-only review (saving full evidence to `audit-report.md` when supported and
+presenting plain-English compliance gaps and trade-off decisions in chat). When expressly requested,
+it can also record confirmed repository-local standards policy in `AGENTS.md` without copying
+shared prose.
 
 See [references/select-relevant-standards.md](references/select-relevant-standards.md) for fast
 standards routing and [SKILL.md](SKILL.md) for full execution rules.
@@ -23,7 +25,7 @@ reading this skill never adopts bundled standards.
 
 | Path | Purpose |
 | --- | --- |
-| [SKILL.md](SKILL.md) | Assessment workflow (standards, verification credibility, maintainability) and decision-first report shape. |
+| [SKILL.md](SKILL.md) | Standards-first assessment workflow (compliance, verification credibility, standards-aligned maintainability) and impact-first two-tier report shape (`audit-report.md` + chat). |
 | [references/select-relevant-standards.md](references/select-relevant-standards.md) | Fast task router for both audits and ordinary implementation. |
 | [references/profiles.md](references/profiles.md) | Named opt-in adoption profiles (`Lightweight`, `Production`) with binary IN/OUT membership. |
 | [references/governance.md](references/governance.md) | Applicability, pinned revisions, artifact roles/exclusions, and policy-authoring confirmation gate. |
